@@ -12,7 +12,6 @@
 **Reference**
 - [[Configuration|Configuration]]
 - [[Mission-Bootstrap|Mission Bootstrap]]
-- [[Reports|Reports]]
 - [[Roadmap|Roadmap]]
 - [[Signing|Signing]]
 - [[Terminal-Output|Terminal Output]]

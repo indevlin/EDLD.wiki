@@ -11,6 +11,7 @@
 
 **Reference**
 - [[Configuration|Configuration]]
+- [[Exploration-Exobiology-Plan|Exploration Exobiology Plan]]
 - [[Mission-Bootstrap|Mission Bootstrap]]
 - [[Roadmap|Roadmap]]
 - [[Signing|Signing]]

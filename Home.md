@@ -171,7 +171,7 @@ UserID = 123456789012345678
 
 | Guide | Description |
 |-------|-------------|
-| [Linux Setup](Linux-Setup) | Elite Dangerous on Linux with Steam, Proton, Minimal ED Launcher, EDMC, and EDLD |
+| [Linux Setup](Linux-Setup) | Elite Dangerous on Linux with Steam, Proton, Minimal ED Launcher, and EDLD |
 | [Dual Pilot](Dual-Pilot) | Two accounts simultaneously with independent journals and tool instances |
 | [Remote Access](Remote-Access) | EDLD GUI on a second machine as a thin client |
 

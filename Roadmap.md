@@ -1,6 +1,15 @@
 # EDLD Roadmap
 
-Last updated: 20260515
+Last updated: 20260530
+
+---
+
+## Planned
+
+### Exploration & Exobiology windows
+Two new dashboard windows plus a shared body data layer and a user-configurable
+window layout system. Full multi-session plan in
+[EXPLORATION_EXOBIOLOGY_PLAN.md](EXPLORATION_EXOBIOLOGY_PLAN.md).
 
 ---
 

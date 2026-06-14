@@ -8,6 +8,7 @@
 - [[Dual-Pilot|Dual Pilot]]
 - [[Linux-Setup|Linux Setup]]
 - [[Remote-Access|Remote Access]]
+- [[Session-Management|Session Management]]
 
 **Reference**
 - [[Configuration|Configuration]]

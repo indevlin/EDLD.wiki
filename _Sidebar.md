@@ -11,8 +11,10 @@
 - [[Session-Management|Session Management]]
 
 **Reference**
+- [[Building|Building]]
 - [[Configuration|Configuration]]
 - [[Exploration-Exobiology-Plan|Exploration Exobiology Plan]]
+- [[Licensing|Licensing]]
 - [[Mission-Bootstrap|Mission Bootstrap]]
 - [[Roadmap|Roadmap]]
 - [[Signing|Signing]]

@@ -53,8 +53,9 @@ Fuel quits are suppressed while in supercruise and for `QuitFuelSCGraceSeconds` 
 
 You can arm or disarm session management on the fly without editing config:
 
-- **Ctrl+K** toggles it for the current run. This is a runtime override on top of the config master switch — useful for temporarily disabling termination without changing your saved settings.
-- The header shows a small status indicator: **✕** when armed (master enabled *and* the runtime toggle on), **□** when idle. If either the config master switch is off or you have toggled it off with Ctrl+K, it reads idle.
+- **Ctrl+K** toggles it for the current run. This is a runtime override on top of the config master switch — useful for temporarily disabling termination without changing your saved settings. In the desktop window it is also on the Session menu, alongside **Ctrl+T** to end the session immediately.
+- The header shows a small status indicator: **✕** when armed (master enabled *and* the runtime toggle on), **□** when idle. If either the config master switch is off or you have toggled it off with Ctrl+K, it reads idle. The desktop window shows the same indicator in its title bar.
+- Session management needs **psutil** in order to find and stop the game process. Prebuilt binaries bundle it. Running from source without it, EDLD still starts and everything else works, but this feature reports that psutil is missing rather than acting. Install it with your distro package manager (`python-psutil` / `python3-psutil`), not pip.
 
 The runtime toggle resets to armed on the next start; the config master switch is the persistent setting.
 
@@ -62,7 +63,7 @@ The runtime toggle resets to armed on the next start; the config master switch i
 
 ## Manual activation
 
-Session management exposes a `flush_session` action, so a quit can be triggered deliberately as well as by the automatic conditions. The Solo-only gate still applies — a manual flush outside Solo is refused.
+Press **Ctrl+T** (shown as "Quit Game" in the footer) to terminate the session on demand. A confirmation prompt appears first — press `y` or click **Yes** to go ahead, or `n` / Escape to cancel — so a stray keypress can't quit your game by accident. The Solo-only gate still applies: a manual termination requested outside Solo is refused.
 
 Every activation, automatic or manual, emits a Discord notification (if Discord is configured) recording the reason, and posts a line to the dashboard Alerts block.
 

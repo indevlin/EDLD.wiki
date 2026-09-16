@@ -18,6 +18,8 @@
 - [[Mission-Bootstrap|Mission Bootstrap]]
 - [[Roadmap|Roadmap]]
 - [[Signing|Signing]]
+- [[Streamer-Stats-Overlay|Streamer Stats Overlay]]
+- [[Surface-Survey|Surface Survey]]
 - [[Terminal-Output|Terminal Output]]
 - [[Theming|Theming]]
 

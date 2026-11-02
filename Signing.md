@@ -1,13 +1,15 @@
 # EDLD Release Signing
 
-All EDLD commits, tags, and release artifacts are signed with an SSH key.
+Every EDLD release is signed, and so is every commit and tag. Releases are
+signed by Indevlin's release key, in GitHub Actions; commits and tags by the
+maintainer who made them.
 
 ---
 
-## Verifying a release artifact
+## Verifying a release artefact
 
-A release on the [releases page](https://github.com/drworman/EDLD/releases)
-carries five files: three artefacts, a checksum manifest listing all three, and
+A release on the [releases page](https://github.com/indevlin/EDLD/releases)
+carries seven files: five artefacts, a checksum manifest listing all five, and
 one detached signature over that manifest.
 
 | File | Contents |
@@ -15,34 +17,25 @@ one detached signature over that manifest.
 | `EDLD-<version>-linux-x86_64.tar.gz` | Linux binary |
 | `EDLD-<version>-windows-x86_64.zip` | Windows binary |
 | `EDLD-<version>-macos-arm64.zip` | macOS binary |
-| `EDLD-<version>.sha256` | SHA-256 of all three, one per line |
+| `EDLD-<version>-server-linux-x86_64.tar.gz` | EDLD-server, Linux ([SERVER.md](SERVER.md)) |
+| `EDLD-<version>-server-windows-x86_64.zip` | EDLD-server, Windows |
+| `EDLD-<version>.sha256` | SHA-256 of all five, one per line |
 | `EDLD-<version>.sha256.sig` | SSH signature over that manifest |
 
 GitHub also attaches its own *Source code (zip)* and *Source code (tar.gz)* to
 every release, generated from the tag. Those are the source download. They are
 produced by GitHub rather than by the release workflow, so they are not part of
-the manifest and carry no signature of ours.
-
-To obtain source you can verify, clone the repository and check out the signed
-tag — every EDLD tag is signed with the same key:
-
-```
-git clone https://github.com/drworman/EDLD.git
-cd EDLD
-git verify-tag <version>
-```
-
-That authenticates the source through git's own object hashing, which is a
-stronger guarantee than a digest in a manifest: it covers the full history, not
-one snapshot.
+the manifest and carry no signature of ours. To obtain source you can verify,
+clone the repository and check the signed tag — see
+[Signed commits and tags](#signed-commits-and-tags).
 
 The artefacts are not signed individually. The manifest names each one by
 digest and the manifest itself is signed, so a valid signature plus a matching
 digest gives the same guarantee for any file, and one signature check covers
 the whole release. Verification is therefore two steps:
 
-1. The signature on `EDLD-<version>.sha256` is valid for the release public
-   key, `signing/id_ed25519_signing.pub`.
+1. The signature on `EDLD-<version>.sha256` is valid for a key in
+   `signing/allowed_signers`, under the identity `releases@indevlin.com`.
 2. Your file's SHA-256 matches its line in that manifest.
 
 **Step 2 is worthless without step 1.** Anyone who alters an artefact can
@@ -58,113 +51,154 @@ platform.
 **Quick verify:**
 
 ```bash
-# One artifact
-bash scripts/verify_release.sh EDLD-20260830-linux-x86_64.tar.gz
+# One artefact
+bash scripts/verify_release.sh EDLD-20261009-linux-x86_64.tar.gz
 
-# Or every artifact you downloaded, from the download directory
+# Or every artefact you downloaded, from the download directory
 bash scripts/verify_release.sh
 ```
+
+The script finds `allowed_signers` beside your downloads or in the checkout it
+came from, refuses any key in it whose fingerprint it does not already know,
+then checks the signature and the digests.
 
 **Manual verify:**
 
 ```bash
-# Build an allowed_signers file from the repo public key
-echo "drworman namespaces=\"edld.release\" $(cat signing/id_ed25519_signing.pub)" > allowed_signers
-
 # 1. Authenticate the manifest — this must pass before the checksums mean
 #    anything at all
 ssh-keygen -Y verify \
-    -f allowed_signers \
-    -I drworman \
+    -f signing/allowed_signers \
+    -I releases@indevlin.com \
     -n edld.release \
-    -s EDLD-20260830.sha256.sig \
-    < EDLD-20260830.sha256
+    -s EDLD-20261009.sha256.sig \
+    < EDLD-20261009.sha256
 
 # 2. Check your download against the now-trusted manifest.
 #    --ignore-missing checks only the files you actually downloaded.
-sha256sum -c --ignore-missing EDLD-20260830.sha256
-
-rm allowed_signers
+sha256sum -c --ignore-missing EDLD-20261009.sha256
 ```
 
 ---
 
-## Signing key
+## The release key
 
-The release signing public key is committed to the repo at
-`signing/id_ed25519_signing.pub`. Its fingerprint is:
+The key that signs new releases is committed at
+`signing/id_ed25519_signing.pub`, and every key that has signed a release
+still on the releases page is listed in `signing/allowed_signers`. Their
+fingerprints:
 
 ```
-SHA256:cLyptjOnhuQWARi4TGvLp1Gr3VCqx6MFE+KtWEY5KXI  drworman-signing (ED25519)
+SHA256:cLyptjOnhuQWARi4TGvLp1Gr3VCqx6MFE+KtWEY5KXI  indevlin-edld-release (ED25519)  current
 ```
 
-Check it before trusting the key: `ssh-keygen -lf signing/id_ed25519_signing.pub`
-must print exactly that. A key file can be replaced as easily as a checksum
-list, so the fingerprint is the thing to compare against something you did not
-download alongside it — this page on the primary server, or the signing keys on
-the GitHub profile. `scripts/verify_release.sh` checks it for you.
+Check before trusting: `ssh-keygen -lf signing/id_ed25519_signing.pub` must
+print the current one. A key file can be replaced as easily as a checksum
+list, so compare against something you did not download alongside it — this
+page on the primary server, git.indevlin.com. `scripts/verify_release.sh`
+carries the same list and checks it for you.
 
-The same key signs commits and tags. It is registered on GitHub as a signing
-key, causing all commits and tags mirrored from the primary server to display a
-**Verified** badge.
+`releases@indevlin.com` is a label, not an address anything is sent to or
+checked against. An SSH signature records a key and a namespace and nothing
+about a person, which is also why relabelling a key — as happened when EDLD
+moved from `drworman/EDLD` to `indevlin/EDLD` — leaves every signature it made
+valid.
 
 ---
 
 ## Signed commits and tags
 
-All commits on `main` and `dev` are SSH-signed. To verify a commit locally:
+Commits and tags are SSH-signed by the maintainer who made them, with a key
+registered as a signing key on that maintainer's GitHub account, which is what
+puts a **Verified** badge on them. Git finds the signing key in your
+`allowed_signers` and reports the principal listed with it; by convention that
+is the committer's email, which `git log` supplies:
 
 ```bash
-# One-time setup — add the key to your allowed_signers file
-echo "drworman namespaces=\"git\" $(cat signing/id_ed25519_signing.pub)" >> ~/.ssh/allowed_signers
+# One-time setup, from a clone
+echo "$(git log -1 --format=%ce) namespaces=\"git\" $(cut -d' ' -f1,2 signing/id_ed25519_signing.pub)" \
+    >> ~/.ssh/allowed_signers
 git config --global gpg.ssh.allowedSignersFile ~/.ssh/allowed_signers
 
-# Verify any commit
-git log --show-signature -1
-
-# Verify a specific tag
-git tag -v 20260409
+git log --show-signature -1       # a commit
+git tag -v 20260926               # a tag
 ```
+
+That authenticates the source through git's own object hashing, which is a
+stronger guarantee than a digest in a manifest: it covers the full history, not
+one snapshot.
+
+Today the release key is also the maintainer's commit key, which is why the
+line above reads it from `signing/`. If the two are ever separated (see
+*Rotating the release key*), use the maintainer's published commit key there
+instead.
 
 ---
 
 ## Release flow
 
-EDLD uses `git.indevlin.com` (`idev`) as the authoritative source and GitHub
-(`ghub`) as a passive mirror. The release process follows this order:
+EDLD uses `git.indevlin.com` (`idev`) as the authoritative source and
+`github.com/indevlin/EDLD` (`ghub`) as its mirror.
 
 ```
 1. Finish work on dev, merge to main
 2. git checkout main
-3. git tag -s 20260409 -m 'Release 20260409'   # signed tag
+3. git tag -s 20261009 -m 'Release 20261009'   # signed tag, matching ./version
 4. gpublish                                     # push to idev, mirror to ghub
-5. GitHub -> Releases -> Draft a new release
-   Select the tag -> write notes -> Publish
-   (the release workflow fires automatically)
 ```
 
-The GitHub Actions release workflow runs only when you manually publish a
-release on GitHub. It builds the three binaries, generates the checksum
-manifest, signs that manifest with the stored `SIGNING_KEY` secret, then
-verifies in-CI exactly what a user verifies — the signature on the manifest,
-followed by every digest in it — before uploading the five files to the
-release. It also asserts the manifest covers three artefacts, so a glob that
-quietly matched fewer would fail the build rather than ship a release that
-verifies cleanly while missing a platform.
+Pushing the tag starts the Release workflow. It checks the tag matches the
+`version` file, builds and smoke-tests the five binaries, writes the checksum
+manifest, checks that the `SIGNING_KEY` secret is the key in
+`signing/id_ed25519_signing.pub`, signs the manifest, and verifies it exactly
+as a user does — against `signing/allowed_signers`, then every digest — before
+publishing the release with notes from `CHANGELOG.md`. It also asserts the
+manifest covers five artefacts, so a glob that quietly matched fewer fails the
+build rather than shipping a release that verifies while missing a platform.
+
+Publishing a release by hand in the GitHub UI runs the same workflow, and a
+manual run from the Actions tab builds any branch without publishing
+(`dry_run`). See the comments at the top of `.github/workflows/release.yml`.
 
 ---
 
-## Developer setup (maintainer only)
+## Maintainer setup
 
-Run the setup script once from the repo root:
+One repository secret signs releases (Settings → Secrets and variables →
+Actions, on `indevlin/EDLD`):
+
+| Secret | Content |
+|---|---|
+| `SIGNING_KEY` | The release private key: ed25519, no passphrase, whose public half is `signing/id_ed25519_signing.pub` |
+
+The signing identity is not a secret; it is `releases@indevlin.com`, set in
+the workflow and in `signing/allowed_signers`. The `SIGNING_IDENTITY` secret
+older workflows read is not used by this one. A run uses the workflow file in
+the commit it builds, so keep that secret until `main` and `dev` both carry
+this workflow, then delete it.
+
+### Rotating the release key
+
+Not required on a schedule. Do it if the key may have been exposed, or to give
+releases a key of their own, separate from the maintainer's commit key.
 
 ```bash
-bash scripts/setup_signing.sh
+# 1. A new key, on a trusted machine; the private half never enters the repo
+ssh-keygen -t ed25519 -N "" -C indevlin-edld-release -f ~/indevlin-edld-release
+
+# 2. The repository: the new public key, and the new key added to the list
+cp ~/indevlin-edld-release.pub signing/id_ed25519_signing.pub
+echo "releases@indevlin.com namespaces=\"edld.release\" $(cat ~/indevlin-edld-release.pub)" \
+    >> signing/allowed_signers
+ssh-keygen -lf ~/indevlin-edld-release.pub      # the new fingerprint
 ```
 
-Two GitHub Actions secrets are required (Settings → Secrets → Actions):
+3. Add that fingerprint to `RELEASE_KEY_FPS` in `scripts/verify_release.sh`
+   and to the list above, marking the old one *retired*.
+4. Replace the `SIGNING_KEY` secret with the new private key, then delete the
+   local private copy or move it offline.
+5. Commit, and tag the next release.
 
-| Secret             | Content                                                                             |
-| ------------------ | ----------------------------------------------------------------------------------- |
-| `SIGNING_KEY`      | Private SSH key (ed25519, no passphrase)                                            |
-| `SIGNING_IDENTITY` | Identifier used when signing — must match `SIGNING_IDENTITY` in `verify_release.sh` |
+Leave a retired key in `allowed_signers` and `RELEASE_KEY_FPS` for as long as
+releases it signed are on the releases page; removing it only makes those
+releases unverifiable.

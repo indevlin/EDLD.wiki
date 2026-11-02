@@ -38,6 +38,16 @@ twelfth" is worth more to whoever reads it next than a missing row.
 editing: which it is depends on where you are standing, resolved by proximity,
 and you do not have to know before pressing it.
 
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/gui-deposit-form.png" alt="Editing a recorded deposit with Ctrl+D (example data), desktop window" width="520"/>
+<br><em>Editing a recorded deposit with Ctrl+D (example data), desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/tui-deposit-form.png" alt="Editing a recorded deposit with Ctrl+D (example data), terminal dashboard" width="700"/></p>
+</details>
+
 Amount, density, rig count, signal number and the depletion date are validated
 against the game's own vocabularies, so a typed row and a captured one are
 indistinguishable downstream.
@@ -78,13 +88,29 @@ flagging it as test data and recording the right one.
 ## Identity and duplicates
 
 Two sightings are the same deposit when they share system, body and commodity
-and lie within 100 m of each other. Coordinates are never compared for
-equality — re-scans do not repeat floats, and rounding to a fixed precision
-draws an arbitrary grid across the body with some deposits straddling a line.
+and lie within 200 m of each other; where two deposits are both in range, the
+nearer wins. Coordinates are never compared for equality — re-scans do not
+repeat floats, and rounding to a fixed precision draws an arbitrary grid across
+the body with some deposits straddling a line.
 
-The radius is sized against the gap between real deposits, not against
-measurement error: observed spacing is 400–500 m at the closest, so 100 m
-cannot merge two neighbours and is still close enough to walk from.
+The radius sits between two measurements. A site worked with several rigs is
+not a point: the SRV refines wherever it picks up the fragments, and two refine
+batches at one five-rig site have landed 180 m apart. Real deposits of one
+commodity are 400–500 m apart at the closest, so 200 m covers a whole rig site
+without reaching the next one.
+
+The commodity is matched on the game's own symbol, whatever it was called when
+it was recorded: the form takes the name the game shows — *Low Temp. Diamonds*
+— and EDLD resolves it to the symbol a refine carries,
+`lowtemperaturediamond`. Display names are learned from every refine and from
+the market catalogue, so a commodity added to the game after this release is
+resolved too once one has been refined or seen in a market.
+
+If a store already holds one site as several deposits, EDLD folds them together
+when it starts: the oldest keeps its id, position and notes, refine counts add
+up, and the duplicates are removed from the shared sheet on the next publish.
+A row another commander published for a site held here under a different id is
+merged into the local one when it is fetched, rather than added beside it.
 
 Each deposit keeps a stable twelve-character id derived from its first recorded
 position and never recomputed. That is what the shared sheet matches on.
@@ -101,7 +127,14 @@ URL and token.
 
 It reads as well as writes. Arriving at a body, EDLD asks the sheet what is
 known about it and merges the answer in, so the in-game compass can point at
-deposits nobody running your copy has ever seen.
+deposits nobody running your copy has ever seen. It leaves out any deposit
+marked depleted, whoever marked it; once the refill time is known, a site
+returns to the compass on the day it should have refilled.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/overlay-survey-compass.png" alt="The overlay's survey_compass panel: distance and bearing to the nearest recorded deposits" width="340"/>
+<br><em>The overlay's survey_compass panel: distance and bearing to the nearest recorded deposits</em>
+</div>
 
 Some rules worth knowing:
 
@@ -140,7 +173,36 @@ rows too* decides whether flagged rows leave the machine at all. Individual
 deposits can be flagged and unflagged from the Survey tab, which is how a bad
 row is retired without deleting the evidence.
 
+## Settings
+
+`[SurfaceSurvey]`. Recording is always on; these govern sharing and
+confirmation. All but the last three are on the **Survey** tab in Options.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-survey.png" alt="Options → Survey, desktop window" width="640"/>
+<br><em>Options → Survey, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-survey.png" alt="Options → Survey, terminal dashboard" width="760"/></p>
+</details>
+
+| Key | Default | What it does |
+|---|---|---|
+| `Enabled` | `false` | Publish to and read from a shared sheet |
+| `WebAppURL` | blank | The sheet's web app address, from its deployment |
+| `Token` | blank | The sheet's token. Never written to the log |
+| `ReporterName` | blank | The name your finds are credited to on the sheet |
+| `Fetch` | `true` | Read other commanders' deposits back when you arrive at a body |
+| `IncludeTest` | `false` | Publish rows flagged as test data too |
+| `MarkFindsAsTest` | `false` | Flag everything recorded from now on as test data |
+| `BatchSize` | `200` | Most rows sent in one request |
+| `AutoConfirm` | `true` | Confirm a known deposit when you drive onto it |
+| `ConfirmMetres` | `25.0` | How close counts as onto it |
+
 ## Where it is stored
 
-`<data>/mining.db` — shared across commanders, because a deposit is in the same
-place whoever finds it. On Linux that is `~/.local/share/EDLD/data/`.
+`<data>/data/mining.db` — shared across commanders, because a deposit is in the
+same place whoever finds it. On Linux that is
+`~/.local/share/EDLD/data/mining.db`.

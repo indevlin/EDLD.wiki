@@ -11,12 +11,17 @@
 - [[Session-Management|Session Management]]
 
 **Reference**
+- [[Automation|Automation]]
 - [[Building|Building]]
 - [[Configuration|Configuration]]
+- [[Dossier|Dossier]]
+- [[Edcars|Edcars]]
 - [[Exploration-Exobiology-Plan|Exploration Exobiology Plan]]
 - [[Licensing|Licensing]]
 - [[Mission-Bootstrap|Mission Bootstrap]]
+- [[Privacy|Privacy]]
 - [[Roadmap|Roadmap]]
+- [[Server|Server]]
 - [[Signing|Signing]]
 - [[Streamer-Stats-Overlay|Streamer Stats Overlay]]
 - [[Surface-Survey|Surface Survey]]

@@ -27,7 +27,7 @@ equivalent running.
 
 ## Quick start
 
-1. Preferences → **Overlay** → *Show overlay* → **On**.
+1. Options → **Overlay** → *Show overlay* → **On**.
 2. In the panel list, set something to **On** — `commander` is a good first
    test because it needs nothing but a loaded commander.
 3. **Apply & Save.** The overlay redraws without a restart.
@@ -47,8 +47,13 @@ is whatever that part of EDLD already knows.
 | `income` | Credits, and the session's earnings with its rate |
 | `powerplay` | Your power and your rank — nothing at all if you are unpledged |
 | `cargo` | How full the hold is; both holds when you are in an SRV |
-| `survey_compass` | Bearings to surface deposits already recorded on this body |
+| `survey_compass` | Distance and bearing to the nearest deposits recorded on this body, leaving out any marked depleted |
 | `combat`, `exploration`, `exobiology`, `mining`, `trade`, `missions_session`, `odyssey` | That activity's figures |
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/overlay-survey-compass.png" alt="The survey_compass panel with every visibility tweak on, over a stand-in background" width="340"/>
+<br><em>The survey_compass panel with every visibility tweak on, over a stand-in background</em>
+</div>
 
 ### Placement
 
@@ -108,13 +113,109 @@ measurement for the side windows.
 startup, so they work without being installed system-wide.
 
 `ColourTheme` offers every EDLD palette plus **Elite Dangerous**, which matches
-the cockpit HUD's orange, and **Custom**, which uses the three colour fields
-verbatim. Picking a theme changes what is drawn but not what is stored, so
-switching back to Custom restores what you had set.
+the cockpit HUD's orange; your own [custom dashboard themes](THEMING.md#custom-themes);
+**Follow dashboard**, which draws with whatever theme the dashboard uses, custom
+ones included; and **Custom**, which uses the three colour fields verbatim.
+Picking a theme changes what is drawn but not what is stored, so switching back
+to Custom restores what you had set.
 
 The text shadow is derived from the text: it keeps the ink's hue and drops its
 lightness, so it reads as depth rather than as a black fringe. `ShadowOffset` is
 capped at 2px, past which it stops being depth and becomes a blurry second copy.
+
+### Visibility tweaks
+
+The overlay draws on whatever the game shows, which in one session is a black
+starfield, a white station interior and a ring full of ice. A theme's colours
+are chosen for the dashboard's solid background, and the dimmer ones — labels
+above all — can all but vanish over the game. Five switches in `[Overlay]`,
+under **Visibility Tweaks** in Options, each independent and all off by
+default. Any combination works, with every theme.
+
+| Setting | Label | What it does |
+|---|---|---|
+| `Outline` | Outline text | A ring round every letter, outside it, in the backing colour. A shadow only separates text from a dark scene; an outline separates it from a bright one too. |
+| `BackingPanel` | Backing panel | A rounded, translucent panel behind each overlay panel, in the backing colour. The most reliable of the five over busy scenes. |
+| `SolidText` | Keep text solid | `Opacity` fades the shadow, outline and panel, and the text is drawn at full strength. Off, `Opacity` fades the text itself. |
+| `ContrastFloor` | Contrast floor | Lightens or darkens any colour too faint to read, keeping its hue, until labels and titles reach 5.5:1 and values 8:1. Measured against the outline or panel when either is on, otherwise against a dark scene, and allowing for `Opacity`. Applies to Custom colours and custom themes as much as to the built-in ones. |
+| `EmphasiseValues` | Emphasise values | A labelled row is drawn as its label in the label colour and its value in the value colour, bold. Off, the whole row is drawn in the label colour, as before. |
+
+The **backing colour** is derived from the value colour the way the shadow is:
+near-black for a theme with light text, near-white for the light theme. So the
+light theme gets pale panels behind dark text, and with the contrast floor and
+no backing its dark text is lightened to read over space.
+
+For the most readable result over anything the game draws, turn on all five.
+For the lightest touch, Outline and Keep text solid.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/overlay-visibility-tweaks.png" alt="One overlay panel drawn with each visibility tweak, over a dark and a bright background" width="770"/>
+<br><em>The Income panel in the Elite Dangerous theme at 75% opacity, with each tweak on its own and all five together</em>
+</div>
+
+### Auto-hide
+
+The whole overlay can step aside while you are busy, and come back when you
+are not. Three switches in `[Overlay]`, under **Auto-hide** in Options, all
+off by default:
+
+| Setting | Label | Hidden while |
+|---|---|---|
+| `HideInCombat` | Hide in combat | the game says the ship is in danger or being interdicted, and for a while after the fight |
+| `HideDocked` | Hide while docked | docked at a station, outpost or carrier |
+| `HideOnFoot` | Hide on foot | out of the ship and the SRV |
+
+## Settings
+
+All of these but `MaxTargets` are on the **Overlay** tab in Options, in both
+interfaces, and all take effect without a restart, whether changed there or in `config.toml`.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-overlay.png" alt="Options → Overlay, desktop window" width="640"/>
+<br><em>Options → Overlay, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-overlay.png" alt="Options → Overlay, terminal dashboard" width="760"/></p>
+</details>
+
+### `[Overlay]` — the windows and how they draw
+
+| Key | Default | What it does |
+|---|---|---|
+| `Enabled` | `false` | Show the overlay at all |
+| `Anchor` | `top-centre` | Where the top bar sits: `top-` or `bottom-` with `left`, `centre` or `right` |
+| `Monitor` | `0` | Which screen, counting from 0 |
+| `Width` | `720` | Width of the top bar in pixels. Its height grows to fit |
+| `MarginX`, `MarginY` | `0`, `40` | Gap between the screen edge and the top bar |
+| `PadX`, `PadY` | `16`, `8` | Gap between the window edge and the text inside it |
+| `DockWidth` | `260` | Width of the docked side windows |
+| `DockTop` | `140` | Gap between the top of the screen and the docked windows |
+| `Scale` | `1.0` | Scales every size and position, for high-DPI screens |
+| `Opacity` | `0.85` | How strongly everything is drawn, 0–1. With `SolidText`, it applies to the backing only |
+| `FontFamily` | blank | Any installed family, or one from `fonts/` or `<data>/fonts/`. Blank uses the system default |
+| `ColourTheme` | `elite-orange` | Any EDLD theme, a custom theme, `dashboard` to follow the dashboard, or `custom` for the three colours below |
+| `ShadowOffset` | `1` | Drop shadow offset in pixels, 0–2. `0` turns it off |
+| `ShadowStrength` | `0.85` | Drop shadow strength, 0–1, multiplied by `Opacity` |
+| `Outline`, `BackingPanel`, `SolidText`, `ContrastFloor`, `EmphasiseValues` | `false` | The [visibility tweaks](#visibility-tweaks) |
+| `HideInCombat`, `HideDocked`, `HideOnFoot` | `false` | [Auto-hide](#auto-hide) |
+| `MaxTargets` | `4` | How many of the nearest deposits the `survey_compass` panel lists, 1–9. Not in Options |
+
+### `[OverlayPanels]` — what goes where
+
+| Key | Default | What it does |
+|---|---|---|
+| `HideMode` | `reserve` | `reserve` or `collapse` — see [Hidden panels](#hidden-panels) |
+| `TitleSize`, `BodySize` | `12`, `13` | Text sizes in points |
+| `TitleColour`, `LabelColour`, `ValueColour` | `#7aa2d2`, `#9aa4b2`, `#cfd6e4` | The colours used when `ColourTheme` is `custom` |
+| `PanelZone_<panel>` | — | `left`, `centre`, `right`, `dock-left` or `dock-right` |
+| `PanelOrder_<panel>` | — | Position in its zone, 1–9 |
+| `PanelMode_<panel>` | `off` | `on`, `off` or `auto` |
+| `PanelScope_<panel>` | `session` | `session`, `career` or `both`, on panels that have both kinds of figure |
+
+`<panel>` is a panel name from the table at the top, for example
+`PanelZone_income = "dock-left"`.
 
 ## Where it will not run
 

@@ -1,8 +1,10 @@
 # EDLD Installation Guide
 
-EDLD is a Python daemon for real-time Elite Dangerous session monitoring, running on Linux, Windows and macOS. It offers three interfaces over the same dashboard: a Textual terminal dashboard (`--tui`, the default), a PySide6 desktop window (`--gui`), and plain scrolling terminal output (`--terminal`).
+EDLD is a Python daemon for real-time Elite Dangerous session monitoring, running on Linux, Windows and macOS. It offers four interfaces over the same dashboard: EDCARS, the PySide6 desktop window drawn as a console (`--edcars`, the default); the same window with every panel at once (`--dashg` or `--gui`); a Textual terminal dashboard (`--dasht` or `--tui`); and plain scrolling terminal output (`--term` or `--text`).
 
-Running from source is the norm on Linux. On Windows and macOS, download a prebuilt binary from the [Releases page](https://github.com/drworman/EDLD/releases) — no Python install needed — or follow the source instructions below if you prefer.
+Running from source is the norm on Linux, and needs **Python 3.11 or later**. On Windows and macOS, download a prebuilt binary from the [Releases page](https://github.com/indevlin/EDLD/releases) — no Python install needed — or follow the source instructions below if you prefer.
+
+Server mode, for the EDAM mobile app, needs two more packages, `cryptography` and `segno`; add them to the `pip install` line below if you will use it (on Arch, `cryptography` is `python-cryptography` from pacman). See [Dependencies](#dependencies).
 
 ---
 
@@ -16,14 +18,15 @@ pip install discord-webhook textual miniaudio --break-system-packages
 ```
 
 ```bash
-git clone https://github.com/drworman/EDLD.git
+git clone https://github.com/indevlin/EDLD.git
 cd EDLD
 bash install.sh
-nano ~/.local/share/EDLD/config.toml   # set JournalFolder at minimum
+nano ~/.local/share/EDLD/config.toml   # JournalFolder, unless the game runs under Steam/Proton
 
-./edld.py                    # terminal dashboard (default)
-./edld.py --gui              # desktop window
-./edld.py --terminal         # plain scrolling output
+./edld.py                    # EDCARS, the desktop window (default)
+./edld.py --dashg            # desktop window, Dashboard layout (or --gui)
+./edld.py --dasht            # terminal dashboard (or --tui)
+./edld.py --term             # plain scrolling output (or --text)
 ```
 
 ---
@@ -36,14 +39,14 @@ pip install discord-webhook textual miniaudio --break-system-packages
 ```
 
 ```bash
-git clone https://github.com/drworman/EDLD.git
+git clone https://github.com/indevlin/EDLD.git
 cd EDLD
 bash install.sh
 nano ~/.local/share/EDLD/config.toml
 
 ./edld.py
-./edld.py --gui
-./edld.py --terminal
+./edld.py --dasht
+./edld.py --term
 ```
 
 ---
@@ -55,6 +58,17 @@ sudo dnf install python3-psutil
 pip install discord-webhook textual miniaudio --break-system-packages
 ```
 
+```bash
+git clone https://github.com/indevlin/EDLD.git
+cd EDLD
+bash install.sh
+nano ~/.local/share/EDLD/config.toml
+
+./edld.py
+./edld.py --dasht
+./edld.py --term
+```
+
 ---
 
 ## Windows and macOS
@@ -62,41 +76,56 @@ pip install discord-webhook textual miniaudio --break-system-packages
 ### Prebuilt binary (recommended)
 
 Download the archive for your platform from the
-[Releases page](https://github.com/drworman/EDLD/releases), extract it, and run
+[Releases page](https://github.com/indevlin/EDLD/releases), extract it, and run
 the executable. Everything is bundled — Python, Qt and all dependencies.
 
 Verify the download first if you like; see [docs/SIGNING.md](Signing).
 
-The binary opens the desktop window by default. Run it from a shell with
-`--tui` or `--terminal` for the terminal interfaces, or `--version` to confirm
-which build you have.
+The binary opens EDCARS by default. On its first run the Windows binary adds a
+Start-menu folder, **EDLD**, holding one shortcut per interface — EDCARS,
+Dashboard, Terminal dashboard and Terminal text. It remakes them if you move or
+update the binary; `EDLD.exe --remove-shortcuts` removes them and stops it
+making them again, and `--shortcuts` brings them back. The terminal shortcuts
+open their own console window. Server mode needs no shortcut of its own: turn
+it on in **Options → Server** and it runs beside whichever interface you open.
 
-Set `JournalFolder` in the config file on first run — the path is printed at
-startup, and you can edit it from Preferences → General.
+From a shell, `--dasht` and `--term` open the terminal interfaces on any
+platform, and `--version` confirms which build you have.
+
+The game's journal folder, `Saved Games\Frontier Developments\Elite
+Dangerous`, is found by itself. To read journals from anywhere else, set
+`JournalFolder` in the config file — its path is printed at startup — or in
+Options → General.
 
 ### From source
 
 ```bash
-git clone https://github.com/drworman/EDLD.git
+git clone https://github.com/indevlin/EDLD.git
 cd EDLD
 pip install -r requirements.txt
-python edld.py --gui
+python edld.py
 ```
 
 ---
 
 ## The desktop interface
 
-`--gui` needs **PySide6**. It is the largest dependency EDLD has (roughly
-100 MB), so `install.sh` asks before installing it rather than assuming, and
-the terminal interfaces work perfectly without it.
+The desktop window — EDCARS, the default, and the Dashboard layout (`--dashg`) —
+needs **PySide6**. It is the largest dependency EDLD has (roughly 100 MB), so
+`install.sh` asks before installing it rather than assuming, and the terminal
+interfaces work perfectly without it.
 
 ```bash
 pip install PySide6 --break-system-packages
 ```
 
-If PySide6 is missing, `--gui` exits with a message saying so; `--tui` and
-`--terminal` are unaffected.
+If PySide6 is missing, a plain `./edld.py` opens the terminal dashboard instead
+and says why; `--edcars` and `--dashg`, which ask for the window by name, exit
+with a message. `--dasht` and `--term` are unaffected.
+
+`install.sh` also adds a launcher entry for each interface to your desktop's
+application menu (`~/.local/share/applications`); run `./edld.py --shortcuts`
+to add them yourself, or `--remove-shortcuts` to take them away.
 
 PySide6 is Qt for Python, under the LGPL v3. See
 [docs/LICENSING.md](Licensing) for what that means for redistribution,
@@ -114,13 +143,15 @@ sudo apt-get install -y libegl1 libxkbcommon-x11-0 libxcb-cursor0 \
 
 ## Config file location
 
-```
-~/.local/share/EDLD/config.toml
-```
+| Platform | `config.toml` |
+|---|---|
+| Linux | `~/.local/share/EDLD/config.toml` — `~/.config/EDLD` is a symlink to the same directory |
+| Windows | `%LOCALAPPDATA%\EDLD\config.toml` |
+| macOS | `~/Library/Application Support/EDLD/config.toml` |
 
-`~/.config/EDLD` is a symlink to the same directory. A repo-adjacent `config.toml` is accepted as a development fallback.
+A repo-adjacent `config.toml` is accepted as a development fallback.
 
-If no config file is found on startup, EDLD creates one with safe defaults and prints its location. Edit it to set `JournalFolder` before restarting.
+If no config file is found on startup, EDLD writes one — a copy of `example.config.toml`, every setting at its default with a note on what it does — and prints its location. A blank `JournalFolder` finds the game's own journal folder on Windows and under Steam/Proton on Linux; anywhere else, set it and restart.
 
 ---
 
@@ -130,13 +161,17 @@ If no config file is found on startup, EDLD creates one with safe defaults and p
 |------------|---------|----------------|
 | `python-psutil` | Process utilities | Package manager |
 | `discord-webhook` | Discord notifications | pip |
-| `textual>=0.47` | Terminal dashboard (`--tui`) | pip |
+| `textual>=0.47` | Terminal dashboard (`--dasht`) | pip |
+| `rich>=13.3.3` | Terminal dashboard markup — arrives with Textual | pip |
 | `miniaudio>=1.71` | Radio tab playback (MP3, Ogg Vorbis, FLAC) — optional | pip |
-| `PySide6>=6.6` | Desktop window (`--gui`) — optional | pip |
+| `PySide6>=6.6` | Desktop window: EDCARS (the default) and `--dashg` — optional | pip |
 | A compositor (`picom` or equivalent) | Streamer Stats Overlay transparency on Linux — optional | distro package |
+| `cryptography>=42` | Server mode (`-s`) for the EDAM mobile app: the server's key and certificate — optional | package manager (`python-cryptography`, `python3-cryptography`) or pip |
+| `segno>=1.5` | Server mode: draws the pairing QR code — optional; without it `--pair` still prints the code as text | pip |
 
-Prebuilt binaries bundle all of the above, including psutil and a CA
-certificate bundle, so they have no external requirements at all.
+Prebuilt binaries bundle all of the above, including psutil, the server-mode
+packages and a CA certificate bundle (`certifi`), so they have no external
+requirements at all. Server mode is covered in [docs/SERVER.md](Server).
 
 > **Do not install `psutil` via pip on Linux.** It has C extensions that require system libraries only available through the distro package manager.
 
@@ -151,18 +186,22 @@ certificate bundle, so they have no external requirements at all.
 That reports on each interface directly:
 
 ```
-EDLD 20260811 selftest
-  OK    terminal dashboard (--tui)
-  OK    desktop window (--gui)
+EDLD 20261102 selftest
+  OK    server (identity qJqSd2OL…)
+  OK    pairing QR code
+  OK    terminal dashboard (--dasht)
+  OK    desktop window (--edcars, --dashg)
+  OK    radio (miniaudio 1.71, MP3 decode OK)
 ```
 
-A `FAIL` line names the missing piece. To check the individual packages
+A `FAIL` line names the missing piece. The server and QR lines only matter if
+you use server mode, and the radio line only if you use the Radio tab. To check the individual packages
 instead:
 
 ```bash
 python3 -c "import discord_webhook, textual, miniaudio; print('Core OK')"
 python3 -c "import psutil;  print('psutil OK')"    # game-process detection
-python3 -c "import PySide6; print('Desktop OK')"   # only if you want --gui
+python3 -c "import PySide6; print('Desktop OK')"   # only for the desktop window
 ```
 
 EDLD starts and runs without psutil, but it cannot detect whether the game is

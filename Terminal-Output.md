@@ -29,7 +29,7 @@ Conditional lines appear only when the relevant data is available:
 | Fleet Carrier | Only when a carrier is on file |
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/drworman/EDLD/main/images/terminal_launch_notice.png" alt="Terminal launch banner" width="660"/>
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/terminal_launch_notice.png" alt="Terminal launch banner" width="660"/>
 <br><em>Launch banner printed to terminal on startup</em>
 </div>
 
@@ -79,12 +79,24 @@ EDLD prints timestamped event lines to the terminal. Each line carries a fixed-w
 | `INFO` | Session start, CMDR info, menu/quit events |
 | `JUMP` | Supercruise entry or FSD jump |
 | `DROP` | Dropped at destination (RES or CZ) |
+| `TERM` | Session management ended the game |
+| `CAPI` | Frontier sign-in for the Companion API expired |
+| `CRGO` | Cargo jettisoned |
+| `CARR` | Fleet carrier: jump scheduled, cancelled or completed, cooldown over, upkeep short |
+| `ROUT` | Route checks — permit locks, a tank that runs dry, a dry stretch, the wrong target, a re-plot |
+| `SURV` | Arriving at a survey stop: what is left to do there |
+| `EXPL` | Exploration callouts — an undiscovered system, a world first mapped, untrodden ground, a targeted system never reported; unsold discoveries scanned by someone else |
+| `BIO ` | Exobiology callouts — a genus new to your codex here, clear to sample, a sample run left unfinished |
+| `MINE` | Mining callouts — a prospected rock you watch for, a motherlode, the ring, the hold filling, no limpets aboard |
+| `AUTO` | What auto honk and the next-stop plot did, or why they did not |
+| `BKUP` | Journal backups |
+| `EDSM` | Gaps found and filled in the EDSM flight log |
 
 ---
 
 ## Periodic Summary
 
-Posted at :00, :15, :30, and :45 of every hour while at least one activity provider reports data — to the terminal / dashboard and optionally to Discord:
+Posted at :00, :15, :30, and :45 of every hour while at least one activity provider reports data — to the terminal / dashboard and optionally to Discord. None is posted while output is paused after **Not in game** (below).
 
 ```
 Session Summary
@@ -104,3 +116,26 @@ Duration:          2:14:33
 Values right-align and the `|` delimiter is column-aligned across all rows. Each section appears only when that activity type has data for the current session. Summaries accumulate across the full session — each one shows the running total, not just the last interval.
 
 The summary fires on the first qualifying quarter-hour tick after EDLD starts, then repeats on every subsequent :00/:15/:30/:45 boundary.
+
+Whether each part of it is printed, sent to Discord, or sent with a ping is set
+by the `Periodic*` keys under [`[LogLevels]`](CONFIGURATION.md#loglevels):
+`PeriodicKills`, `PeriodicFaction`, `PeriodicCredits` and `PeriodicMerits`.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/discord_periodic_summary.png" alt="Session summary posted to Discord" width="720"/>
+<br><em>The same summary as posted to Discord</em>
+</div>
+
+---
+
+## Not in game
+
+When the game has been closed, or left at the main menu, for 15 minutes (and
+EDLD has been running for at least 5), one line says so — `Not in game:
+Elite Dangerous client not detected` or `… Player at main menu` — to the
+terminal and, at your highest notification level, to Discord. After it EDLD
+says nothing more on either: no repeat of the alert, no periodic summaries, no
+event lines. Output resumes when you load into the game again (`LoadGame`), or
+when EDLD is restarted. The dashboards, the overlay and EDAM go on showing the
+last known state throughout.
+

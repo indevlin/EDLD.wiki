@@ -144,11 +144,11 @@ need more time.
 
 ---
 
-## ## ## Step 5 — EDLD
+## Step 4 — EDLD
 
-[EDLD](https://github.com/drworman/EDLD) monitors your Elite Dangerous journal
-in real time, posting kill counts, hull and shield events, fuel warnings, and
-mission progress to your terminal and a Discord webhook.
+[EDLD](https://github.com/indevlin/EDLD) monitors your Elite Dangerous journal
+in real time: a dashboard of your commander, ship, session and career, alerts
+for hull, shields and fuel, and, if you want them, posts to a Discord webhook.
 
 Follow the [installation instructions](../../INSTALL.md) in the repo root, then
 configure EDLD for your pilot profile — see `example.config.toml` for a
@@ -166,7 +166,7 @@ Discord.UserID         = 123456789098765432
 
 ---
 
-## Step 7 — Session cleanup script
+## Step 5 — Session cleanup script
 
 When you are done playing, this script cleanly terminates all ED-related
 processes in the correct order:
@@ -213,17 +213,18 @@ echo "Done."
 chmod +x ~/.local/bin/edquit
 ```
 
-Only the four named processes are targeted. Nothing else is touched.
+Only the three named processes are targeted. Nothing else is touched.
 
 ---
 
 ## Adjusting sleep timers
 
-The `sleep 60` and `sleep 90` values in the launch script are starting points.
-If EDLD attach before the game has finished loading, they may miss early
-journal events. If your machine is slower, increase the values. If your SSD
-makes loading instantaneous, you can reduce them. There is no penalty for
-erring on the side of a longer wait.
+The `sleep 60` in the launch script is a starting point, and it is there for
+companion tools that need the game running before they start. EDLD does not:
+started before the game, it picks up the new journal as soon as the game opens
+one, and nothing is missed. If you run other tools that do need it and your
+machine is slower, increase the wait; there is no penalty for erring on the long
+side.
 
 ---
 
@@ -231,4 +232,4 @@ erring on the side of a longer wait.
 
 ---
 
-*Guide by CMDR MERRICK CALBRUIN
+*Guide by CMDR MERRICK CALBRUIN*

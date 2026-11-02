@@ -1,8 +1,13 @@
 # Remote Access — EDLD on a Second Machine
 
 > Since 20260811 the dashboard machine can run either interface — the terminal
-> dashboard over SSH, or the desktop window (`--gui`) if it has a display. The
+> dashboard over SSH (`--dasht`), or the desktop window (EDCARS, the default, or
+> `--dashg`) if it has a display. The
 > setup below is unchanged either way; only the launch flag differs.
+>
+> For a phone or tablet rather than a second computer, use server mode and the
+> EDAM app instead — nothing to mount, and it works away from home. See
+> [SERVER.md](../SERVER.md).
 
 This guide explains how to run EDLD's dashboard on a secondary machine
 (e.g. a laptop) while the game runs on your main machine. The game machine handles
@@ -13,8 +18,8 @@ connects as a read-only dashboard front-end.
 
 ## How it works
 
-- **Game machine** — runs EDLD in terminal mode with your normal profile. Discord
-  webhooks, kill tracking, and all alerts operate as usual.
+- **Game machine** — runs EDLD with your normal profile. Discord webhooks, kill
+  tracking, and all alerts operate as usual.
 - **Secondary machine** — mounts the game machine's journal directory over SSH,
   then runs a local EDLD instance (the dashboard) using the `[REMOTE]` profile.
   Discord is disabled on this instance to avoid duplicate notifications.
@@ -149,7 +154,10 @@ Settings.JournalFolder = "/home/username/mnt/ed-journals"
 ```
 
 Replace `username` with your actual username. Leave everything else as-is — the
-profile disables Discord and sets all log levels to local-only automatically.
+profile disables Discord, sets all log levels to local-only, and sets
+`Settings.PrimaryInstance = false`, which stops this instance repeating the game
+machine's EDDN, EDSM, EDAstro and Inara uploads and keeps the overlay off. If you
+write the profile yourself, include that line.
 
 `config.toml` lives in the EDLD user data directory:
 
@@ -163,9 +171,10 @@ profile disables Discord and sets all log levels to local-only automatically.
 
 ## Step 4 — The launcher script
 
-The included `edld_launch.sh` script detects which machine it is running on,
-handles the sshfs mount, starts EDLD on the game machine if needed, and launches
-the correct local instance automatically.
+`scripts/edld_launch.sh`, in the EDLD folder, detects which machine it is
+running on, handles the sshfs mount, starts EDLD on the game machine if needed,
+and launches the correct local instance automatically. Copy it somewhere on
+your path on both machines.
 
 **Configure the script** — edit the variables at the top:
 
@@ -179,7 +188,10 @@ DESKTOP_WAN="gamestation.duckdns.org" # WAN hostname (DuckDNS or similar)
 JOURNAL_REMOTE="${HOME}/games/ED-Logs/EDP1"  # journal path on game machine
 MOUNT_LOCAL="${HOME}/mnt/ed-journals"         # where to mount it locally
 
-EDLD_DIR="$HOME/.local/bin/EDLD"  # path to your EDLD installation
+EDLD_DIR="$HOME/.local/bin/EDLD"      # path to your EDLD installation
+GAME_PROFILE="EDP1"                   # your normal profile, on the game machine
+REMOTE_PROFILE="REMOTE"               # the dashboard profile, on this machine
+REMOTE_INTERFACE="--dasht"            # --dasht (terminal), --edcars or --dashg (needs a display)
 ```
 
 `config.toml` does not need to be referenced in the script — EDLD finds it
@@ -210,8 +222,9 @@ The script will:
 2. **Game machine** — launch EDLD using your normal profile
 3. **Secondary machine**:
    - Probe LAN first, fall back to WAN if unreachable
-   - Mount the journal directory via sshfs if not already mounted
-   - Start EDLD on the game machine in terminal mode if it is not already running
+   - Mount the journal directory via sshfs, read-only, if not already mounted
+   - Start EDLD on the game machine with no interface (`--headless`) if it is
+     not already running
    - Launch the local dashboard using the `[REMOTE]` profile
 
 ---

@@ -30,7 +30,17 @@ QuitOnLowFuelPercent = 15
 QuitOnSLFDead        = true
 ```
 
-**Preferences (TUI).** Open Preferences and select the **Session Mgmt** tab. Set the master enable and triggers there, then **Apply & Save** — the same staged save used by every other preference. Changes are written to your active profile (or globally if no profile is loaded) and take effect live.
+**Options.** Open Options and select the **Session Mgmt** tab, in either the terminal dashboard or the desktop window. Set the master enable and triggers there, then **Apply & Save** — the same staged save used by every other preference. Changes are written to your active profile (or globally if no profile is loaded) and take effect live.
+
+<div align="center">
+<img src="../../images/options/gui-session-mgmt.png" alt="Options → Session Mgmt, desktop window" width="640"/>
+<br><em>Options → Session Mgmt, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="../../images/options/tui-session-mgmt.png" alt="Options → Session Mgmt, terminal dashboard" width="760"/></p>
+</details>
 
 The master switch (`Enabled`) is the gate for everything: with it off, no trigger fires regardless of the other settings.
 
@@ -40,9 +50,9 @@ The master switch (`Enabled`) is the gate for everything: with it off, no trigge
 
 | Trigger | Fires when |
 |---------|-----------|
-| `QuitOnSLFDead` | Your ship-launched fighter is destroyed |
+| `QuitOnSLFDead` | Your ship-launched fighter is destroyed **in a fight** — you or the fighter attacked, hull or shields hit, interdicted, or the game reporting danger, within the last minute. A fighter lost out of range with nothing hostile about does not quit. Nor does one left behind by a jump: jumping out of a fight with the fighter still out is an escape, as long as the jump completes; if it has not reached supercruise or hyperspace 30 seconds later and the fight is still on, it quits |
 | `QuitOnLowFuel` | Main-tank fuel falls to or below `QuitOnLowFuelPercent`. If `QuitOnLowFuelMinutes` is non-zero, estimated burn-time remaining must *also* be at or below that many minutes — a more conservative combined condition |
-| `QuitOnLowHull` | Ship hull falls to or below `QuitOnLowHullThreshold` (your own ship, not a fighter) |
+| `QuitOnLowHull` | Hull falls to or below `QuitOnLowHullThreshold` — your ship's, or your SRV's while you are driving one; never a fighter's. The reason EDLD logs names which: "hull" or "SRV hull" |
 | `QuitOnNoKillsMinutes` | No NPC kill for this many minutes **while in a Resource Extraction Site** (any tier). Quits only inside a RES — AFK kill-farming happens nowhere else |
 
 Fuel quits are suppressed while in supercruise and for `QuitFuelSCGraceSeconds` (default 60) after exiting it — you cannot refuel in supercruise, so you are given the chance to drop and scoop normally first.

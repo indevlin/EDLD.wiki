@@ -1,7 +1,7 @@
 # EDLD Configuration Reference
 
 > ✅ = **Hot-reloadable** — takes effect within ~1 second of saving `config.toml`
-> ❌ = **Restart required** — when changed via the Preferences dialog, EDLD restarts automatically
+> ❌ = **Restart required** — when changed in Options, EDLD restarts automatically
 
 ---
 
@@ -9,19 +9,30 @@
 
 | Key | Default | Hot | Description |
 |-----|---------|:---:|-------------|
-| `JournalFolder` | *(required)* | ❌ | Path to your Elite Dangerous journal directory |
+| `JournalFolder` | `""` | ❌ | Path to your Elite Dangerous journal directory. Blank finds the game's own: `Saved Games\Frontier Developments\Elite Dangerous` on Windows, and the same inside the Steam/Proton prefix on Linux |
 | `UseUTC` | `false` | ✅ | Use UTC timestamps instead of local time |
 | `WarnKillRate` | `20` | ✅ | Alert when average kills/hour drops below this value |
-| `WarnNoKills` | `60` | ✅ | Alert after this many minutes without a kill |
+| `WarnNoKills` | `20` | ✅ | Alert after this many minutes without a kill |
+| `WarnNoKillsInitial` | `5` | ✅ | Before the session's first kill: alert after this many minutes at a combat site — a RES, nav beacon or conflict zone — without one. `0` turns it off |
 | `BountyValue` | `false` | ✅ | Show credit value on each kill line |
 | `BountyFaction` | `false` | ✅ | Show victim faction on each kill line |
 | `PirateNames` | `false` | ✅ | Show pirate pilot names in kill and scan messages |
 | `ExtendedStats` | `false` | ✅ | Show running kill counts and per-faction tallies |
 | `MinScanLevel` | `1` | ✅ | Minimum scan stage required to log an outbound scan (0 = all) |
-| `PrimaryInstance` | `true` | ❌ | Set to `false` on secondary/remote instances to suppress uploads to EDDN, EDSM, and EDAstro — monitoring, alerts, and the dashboard remain fully active |
+| `PrimaryInstance` | `true` | ❌ | Set to `false` on secondary/remote instances to suppress uploads to EDDN, EDSM, EDAstro and Inara, and the overlay — monitoring, alerts, and the dashboard remain fully active |
 | `FullStackSize` | `20` | ✅ | Mission stack size that triggers the "stack full" announcement |
 | `WarnCooldown` | `15` | ✅ | Minutes between repeated inactivity / kill-rate alerts |
 | `TruncateNames` | `30` | ✅ | Maximum character length for pilot/faction names in output |
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-general.png" alt="Options → General, desktop window" width="640"/>
+<br><em>Options → General, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-general.png" alt="Options → General, terminal dashboard" width="760"/></p>
+</details>
 
 ---
 
@@ -32,10 +43,20 @@
 | `WebhookURL` | `''` | ❌ | Discord webhook URL |
 | `UserID` | `0` | ❌ | Your Discord user ID for `@mention` pings on level-3 events |
 | `Identity` | `true` | ❌ | Use EDLD's name and avatar on the webhook |
-| `Timestamp` | `false` | ❌ | Append a timestamp to each Discord message |
+| `Timestamp` | `true` | ❌ | Append a timestamp to each Discord message |
 | `ForumChannel` | `false` | ❌ | Enable forum channel thread support |
 | `ThreadCmdrNames` | `false` | ❌ | Use commander name as forum thread title |
 | `PrependCmdrName` | `false` | ✅ | Prefix every Discord message with your commander name |
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-discord.png" alt="Options → Discord, desktop window" width="640"/>
+<br><em>Options → Discord, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-discord.png" alt="Options → Discord, terminal dashboard" width="760"/></p>
+</details>
 
 ---
 
@@ -43,19 +64,21 @@
 
 | Key | Default | Hot | Description |
 |-----|---------|:---:|-------------|
-| `Mode` | `"textual"` | ❌ | Interface: `textual` (terminal dashboard, default), `gui` (desktop window), or `terminal` (plain scrolling output) |
-| `Theme` | `"default"` | ❌ | Theme name — changing this in Preferences triggers an automatic restart |
+| `Interface` | `"edcars"` | ❌ | What EDLD opens when started without an interface flag: `edcars` (the desktop window as a console, default — see [EDCARS.md](EDCARS.md)), `gui` (the desktop window, every window at once), `textual` (terminal dashboard), `terminal` (plain scrolling output) or `headless`. Set by Options → Appearance → Interface, and by starting an interface by name — its flag, `--mode`, or its launcher shortcut — so a plain launch opens whichever was chosen last. `--headless` is never recorded: a service would otherwise leave the next desktop launch with no window. `-s` names no interface, so on its own it opens this one and records nothing. Edited where it is read from: the active profile's `UI.Interface` if the profile sets one, otherwise `[UI]`. Headless can only be set by hand. Replaces the older `Mode` and `Style` keys, which are converted on first start: `Mode = "textual"`, the old default, becomes EDCARS; `gui` keeps the layout `Style` gave it; `terminal` and `headless` are kept |
+| `Theme` | `"default"` | ❌ | Theme name — changing this in Options triggers an automatic restart |
+| `EdcarsAlerts` | `"pulse"` | ✅ | EDCARS only, on a new urgent alert: `pulse` the Alerts pill, or `switch` to the Alerts section as well. Sent to EDAM, which does the same |
+| `HelmPanel` | `true` | ✅ | The Dashboard layouts, desktop and terminal: show the Helm panel along the foot while `[Automation] Enabled` is on ([AUTOMATION.md](AUTOMATION.md#the-helm-panel)). EDCARS always has it, as a section |
 
-All three interfaces render the same windows from the same components and share
+All the interfaces render the same windows from the same components and share
 one config, one set of per-commander data, and one window layout, so you can
-switch between them freely. `gui` requires PySide6; see
+switch between them freely. `edcars` and `gui` require PySide6; see
 [INSTALL.md](../INSTALL.md).
 
 ### Window layout
 
 Which window sits where is not part of `config.toml`. It lives in
 `windows.json` in the commander's data directory, and the usual way to change
-it is Preferences > Display, which writes the file for you. `example.layout.json`
+it is Options → Display, which writes the file for you. `example.layout.json`
 in the repository root shows the format and the shipped default.
 
 Slots are addressed `<column><position>` — `A`/`B`/`C` left to right, numbered
@@ -98,6 +121,16 @@ exists, and the slot grid changed shape with it. Rather than leave a
 half-populated grid, such a file is replaced with the current defaults and
 rewritten once, on the next launch.
 
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-display.png" alt="Options → Display, desktop window" width="640"/>
+<br><em>Options → Display, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-display.png" alt="Options → Display, terminal dashboard" width="760"/></p>
+</details>
+
 ---
 
 ## `[LogLevels]`
@@ -119,9 +152,9 @@ All entries are hot-reloadable. Controls terminal, Discord, and dashboard output
 | `ShieldEvent` | `3` | Ship shield dropped or raised |
 | `HullEvent` | `3` | Ship hull damaged |
 | `Died` | `3` | Ship destroyed |
-| `CargoLost` | `3` | Cargo stolen |
+| `CargoLost` | `3` | Cargo stolen — lost while being shot at or interdicted, with the cargo panel shut and no pirate's demand standing. Your own jettison is a terminal line; one that pays off a pirate says so |
 | `LowCargoValue` | `2` | Pirate declined to attack (insufficient cargo) |
-| `PoliceScan` | `0` | Security vessel scanned your ship |
+| `PoliceScan` | `2` | Security vessel scanned your ship |
 | `PoliceAttack` | `3` | Security vessel is attacking you |
 | `FuelStatus` | `1` | Routine fuel level report |
 | `FuelWarning` | `2` | Fuel level below warning threshold |
@@ -132,17 +165,45 @@ All entries are hot-reloadable. Controls terminal, Discord, and dashboard output
 | `CarrierJumpCancelled` | `3` | A scheduled carrier jump was cancelled |
 | `CarrierJumpComplete` | `2` | Carrier arrived at its destination |
 | `MeritEvent` | `0` | Individual merit gain from a kill |
-| `InactiveAlert` | `3` | No kills for the configured time period |
+| `InactiveAlert` | `3` | No kills for the configured time period (`WarnNoKills`, or `WarnNoKillsInitial` before the first) |
 | `RateAlert` | `3` | Kill rate below the configured threshold |
-| `InboundScan` | `0` | Incoming cargo scan from a pirate |
+| `InboundScan` | `1` | Incoming cargo scan from a pirate |
+| `PeriodicKills` | `2` | Kill count in the quarter-hour summary |
+| `PeriodicFaction` | `0` | Per-faction kill breakdown in the quarter-hour summary |
+| `PeriodicCredits` | `2` | Credits earned in the quarter-hour summary |
+| `PeriodicMerits` | `2` | PowerPlay merits in the quarter-hour summary, when pledged |
+| `CapiAuthRequired` | `3` | Your Frontier login for the Companion API has expired and needs signing in again — CAPI features stop until you do |
+| `RouteWarning` | `2` | A route through permit-locked systems, a tank that runs dry with no scoop, a dry stretch ahead, a target that is not the next system, a re-plot after leaving the route |
+| `SurveyArrival` | `1` | Arriving at a survey stop: what is left to map, sample, buy or sell there |
+| `ExploTarget` | `1` | A targeted system no one has ever reported |
+| `FirstsWatch` | `2` | An undiscovered system, a world first mapped, ground no one has set foot on; and a body among your unsold first discoveries that someone else has since scanned |
+| `MiningCallout` | `1` | A prospected rock with a mineral you watch, a motherlode, the ring dropped into |
+| `MiningWarning` | `2` | The hold nearly full and full; undocking with no limpets aboard |
+| `ExobioCallout` | `1` | A genus new to your codex in this region; clear of earlier samples |
+| `ExobioWarning` | `2` | Leaving a body with a sample run unfinished |
+| `CarrierUpkeep` | `3` | The carrier's balance short of the upkeep due within two days |
+| `Automation` | `1` | What auto honk, the next-stop plot, journal backups and the EDSM gap fill did |
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-notifications.png" alt="Options → Notifications, desktop window" width="640"/>
+<br><em>Options → Notifications, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-notifications.png" alt="Options → Notifications, terminal dashboard" width="760"/></p>
+</details>
 
 ---
 
 ## Command Line Arguments
 
 ```
-python edld.py [-p PROFILE] [-t] [-d] [--tui | --gui | --terminal]
-               [--mode MODE] [--log-file PATH] [--version] [--selftest]
+python edld.py [-p PROFILE] [-t] [-d]
+               [--edcars | --dashg | --gui | --dasht | --tui | --term | --text | --headless]
+               [--mode MODE] [-s] [--pair] [--paired] [--unpair ID]
+               [--shortcuts] [--remove-shortcuts] [--version] [--selftest]
+               [--overlay-probe] [--overlay-doctor] [--overlay-selftest]
 ```
 
 | Flag | Description |
@@ -150,16 +211,48 @@ python edld.py [-p PROFILE] [-t] [-d] [--tui | --gui | --terminal]
 | `-p`, `--config_profile` | Load a named config profile |
 | `-t`, `--test` | Re-route Discord output to terminal instead of sending to webhook |
 | `-d`, `--trace` | Print verbose debug and trace output to terminal |
-| `--tui` | Terminal dashboard (the default) |
-| `--gui` | Desktop window — requires PySide6 |
-| `--terminal` | Plain scrolling event output |
-| `--mode MODE` | Older form of the above: `textual`, `gui`, or `terminal` |
-| `--log-file PATH` | Tee all terminal output to PATH |
+| *(none)* | What `[UI] Interface` says — EDCARS unless you have changed it |
+| `--edcars` | EDCARS: the desktop window as a console — requires PySide6 |
+| `--dashg`, `--gui` | The desktop window, Dashboard layout — requires PySide6 |
+| `--dasht`, `--tui` | Terminal dashboard |
+| `--term`, `--text` | Plain scrolling event output (`--terminal`, its old name, still works) |
+| `--headless` | No interface and no terminal output, for running as a service; diagnostics go to the log file |
+| `--mode MODE` | The same by id: `edcars`, `gui`, `textual`, `terminal` or `headless` |
+| `-s`, `--server` | Also serve paired EDAM devices, for this run — see [SERVER.md](SERVER.md). `[Server] Enabled` (Options → Server) does it for every run, whichever interface opens |
+| `--shortcuts` | Add, or refresh, a launcher shortcut for each interface — Windows Start menu or Linux application menu — then exit |
+| `--remove-shortcuts` | Remove them, then exit. On Windows this also stops the binary adding them again until `--shortcuts` is run |
+| `--pair` | Show a one-time pairing code and QR code for a device, then exit |
+| `--paired` | List paired devices, then exit |
+| `--unpair ID` | Remove a paired device by the ID `--paired` shows, then exit |
 | `--version` | Print the version and exit |
 | `--selftest` | Report whether each interface can be loaded, then exit |
+| `--overlay-probe` | Report whether this machine can show the overlay, then exit |
+| `--overlay-doctor` | Explain why the overlay is or is not drawing, then exit |
+| `--overlay-selftest` | Draw a fixed test frame for 20 seconds, then exit |
 
-The three interface flags are mutually exclusive, and passing one alongside a
+There is no option to redirect terminal output: trace lines, plugin errors and
+unhandled exceptions go to `<data dir>/logs/error[_<profile>]_<YYYYMMDD>.log`,
+opened only when something is written to it.
+
+The interface flags are mutually exclusive, and passing one alongside a
 conflicting `--mode` is an error rather than a silent resolution.
+
+### Launcher shortcuts
+
+There is one per interface — **EDLD EDCARS**, **EDLD Dashboard**, **EDLD Terminal
+dashboard** and **EDLD Terminal text** — each passing that interface's first
+flag. Server mode and config profiles add none: the server is a setting
+(`[Server] Enabled`) that runs beside whichever interface opens, and the profile
+is picked from the commander's name.
+
+| Platform | Where | Made by |
+|---|---|---|
+| Windows binary | Start menu → **EDLD** | the binary itself, on its first run and whenever it has moved or been updated |
+| Linux | `~/.local/share/applications/edld-*.desktop`; the terminal ones open in a terminal | `install.sh`, or `edld --shortcuts` |
+| macOS | — the app bundle is the launcher | — |
+
+EDLD-server gets one, **EDLD-server**, its terminal event log. On Windows the
+terminal shortcuts open a console window of their own.
 
 `--version` and `--selftest` both answer before any config, journal or
 component work, so they run on a machine that has never started the game. The
@@ -169,9 +262,10 @@ release workflow uses them to verify each published binary.
 
 | Variable | Effect |
 |----------|--------|
-| `EDLD_KEEP_STDERR=1` | Keep stdout and stderr attached in `--tui` and `--gui` |
+| `EDLD_KEEP_STDERR=1` | Keep stdout and stderr attached in the dashboards and the desktop window |
 | `SSL_CERT_FILE` | Override the CA bundle used for HTTPS verification |
 | `EDLD_INSTALL_GUI=yes\|no` | Answer `install.sh`'s PySide6 prompt ahead of time |
+| `EDLD_SHORTCUTS=no` | Stop `install.sh` adding the application-menu entries |
 
 The dashboards normally route stdout and stderr to `/dev/null` so terminal
 noise cannot corrupt the display. A startup failure is recorded in the
@@ -183,7 +277,7 @@ looks for certificates where the build machine kept them. `SSL_CERT_FILE` is
 respected if you set it — point it at your own root if you are behind a
 TLS-inspecting proxy. The startup log records which store is in use.
 
-When a new release is available on GitHub, EDLD displays a notification at startup (terminal), in the title bar (terminal dashboard), or in a bar below the menu (desktop window). Updating is manual — take the new source or binary from the [releases page](https://github.com/drworman/EDLD/releases), and re-run `install.sh` if you run from source.
+When a new release is available on GitHub, EDLD displays a notification at startup (terminal), in the title bar (terminal dashboard), or in a bar below the menu (desktop window). Updating is manual — take the new source or binary from the [releases page](https://github.com/indevlin/EDLD/releases), and re-run `install.sh` if you run from source.
 
 ---
 
@@ -215,6 +309,16 @@ Url_RadioSkvortsov   = "https://cast1.torontocast.com:3225/stream"
 ### Adding, editing and deleting from the Radio tab
 
 The **+**, **✎** and **−** beside the station list do this for you, in both interfaces.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/gui-radio.png" alt="The Radio tab, playing, desktop window" width="520"/>
+<br><em>The Radio tab, playing, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/tui-radio.png" alt="The Radio tab, playing, terminal dashboard" width="620"/></p>
+</details>
 
 **+** opens a form for the station's name and stream address, and where to keep it:
 
@@ -397,6 +501,16 @@ two-column table of commodity against price, most valuable first. The HTML is
 standalone — no stylesheet to keep beside it — and follows your reader's light
 or dark preference.
 
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/gui-sell-table.png" alt="The sell table, with example prices, desktop window" width="400"/>
+<br><em>The sell table, with example prices, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/tui-sell-table.png" alt="The sell table, with example prices, terminal dashboard" width="560"/></p>
+</details>
+
 Which market gets quoted is resolved the same way the Cargo panel prices your
 manifest, so the panel and these files can never name different markets: a
 Spansh target market when one is set and loaded, the station you are docked at
@@ -419,11 +533,79 @@ most of what is worth carrying.
 
 ---
 
+## What a session is
+
+Everything on Career's Session tab and every session figure on the overlay
+counts from the start of the current play session. A session starts at the
+`LoadGame` the game writes when a mode is picked, and ends with `Shutdown`
+(quit to desktop), with an exit to the main menu, or — when the game crashed
+and wrote neither — at the last event in its journal.
+
+What comes next decides whether the next play is the same session:
+
+- **Back within 15 minutes** — a bounce through the main menu, or a relaunch
+  after a crash — and the session carries on.
+- **Longer than that**, and the old session is over. EDLD decides at the
+  launch, when the game opens its new journal, not when a mode is picked: the
+  game can sit at the main menu for hours, and until then the session figures
+  are cleared and the clock stands at zero. The new session counts from its
+  `LoadGame`.
+
+`Ctrl+R` resets the session by hand, and survives a restart of EDLD.
+
+## How income is counted
+
+The session's Income section and the career Credits section count credits
+from the journal: what a market paid, a voucher redeemed, a mission rewarded,
+cartographic and organic data sold, and so on. Only money that reached the
+balance counts — a bounty voucher is income when it is redeemed, not when it
+is issued, because it can still be lost.
+
+### Unknown Credits
+
+Some income is never written to the journal. Claiming a PowerPlay care
+package at a Power contact — 250,000 cr below rank 100, 500,000 cr above,
+plus credits for any materials that would not fit — logs nothing; the money
+just appears in the balance. EDLD finds such money by reconciliation and
+reports it as **Unknown Credits**, without guessing what it was.
+
+- **This session:** the balance the game writes to `Status.json` is compared
+  with every journal event that moves credits (`core/credit_flows.py`).
+  When both have been quiet for ten seconds and the balance has risen by
+  more than the journal explains, the difference is added under Unknown
+  Credits. The journal is written in batches, so a line can arrive after the
+  comparison; if it explains money already reported, that much is taken back.
+- **Career:** at each `LoadGame` the game states the balance outright, so the
+  career ledger compares it with the previous `LoadGame` of the same
+  commander plus everything logged between them.
+
+Only rises are counted. A fall the journal does not explain is a cost EDLD
+does not recognise, which is not income. Anything under a thousand credits is
+rounding and is ignored. The career figure covers every journal on disk, so
+it also holds whatever else the game ever paid without logging it; a journal
+file that is missing makes the next load's balance look like income too.
+
 ## Data Contributions (opt-in)
 
-All data contribution features are **opt-in** and disabled by default.  They are configured in their own `[SECTION]` blocks and all require a restart when changed (❌).  Settings can be managed in the **Preferences → Data & Integrations** tab.
+All data contribution features are **opt-in** and disabled by default.  They are configured in their own `[SECTION]` blocks and all require a restart when changed (❌).  Settings can be managed in the **Data** tab of Options.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-data.png" alt="Options → Data, desktop window" width="640"/>
+<br><em>Options → Data, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-data.png" alt="Options → Data, terminal dashboard" width="760"/></p>
+</details>
 
 If you run EDLD on multiple machines reading the same journal share (e.g. a remote monitor over NFS), set `PrimaryInstance = false` in `[Settings]` on the secondary machine to prevent duplicate uploads.  See `[Settings]` above.
+
+The commander name sent to EDSM and Inara is the one in your journal; there is no setting for it.
+
+**Restarting EDLD does not upload anything twice.** At startup EDLD reads the current journal from its first line, to know what has happened this game session. Each uploader remembers the time of the last journal event it handled — `<uploader>.sent.json` in the commander's data folder — and does not send anything from that read-through up to that time again. Started after the game, EDLD still sends what happened before it started.
+
+**Nothing is dropped while a service is unreachable.** Uploads that fail are kept in `<uploader>.queue.jsonl` in the same folder and tried again every few minutes, and at the next start.
 
 ---
 
@@ -495,7 +677,6 @@ Uploads your flight log and discoveries to [edsm.net](https://www.edsm.net).  Re
 | Key | Default | Description |
 |-----|---------|-------------|
 | `Enabled` | `false` | ❌ Enable EDSM uploads |
-| `CommanderName` | `""` | ❌ Your EDSM commander name — must match your account exactly |
 | `ApiKey` | `""` | ❌ Your EDSM API key |
 
 Events are batched and flushed on session transitions (FSDJump, Docked, LoadGame) to stay well within EDSM's rate limit.  A discard list is fetched from EDSM at startup so only requested events are sent.
@@ -522,8 +703,9 @@ Uploads your flight log, ranks, credits, missions, and ship loadout to [inara.cz
 | Key | Default | Description |
 |-----|---------|-------------|
 | `Enabled` | `false` | ❌ Enable Inara uploads |
-| `CommanderName` | `""` | ❌ Your in-game commander name — must match your Inara profile exactly |
 | `ApiKey` | `""` | ❌ Your Inara API key |
+
+Inara allows two requests a minute; EDLD's uploads and its community-goal fetch share that allowance. If Inara answers "Too much requests" it has paused the key for an hour — usually because another tool is updating the same profile — and EDLD keeps the events and sends nothing until the hour is up, a restart included, rather than prolonging the pause.
 
 ---
 
@@ -537,26 +719,28 @@ Syncs colonisation construction supply needs and commander contributions to [Rav
 |-----|---------|-------------|
 | `ApiKey` | `""` | Your Raven Colonial API key — obtain from ravencolonial.com → Account Settings. Leave blank to disable API sync; local tracking is always active |
 
-The API key can be set at runtime via **Preferences → Data → Raven Colonial API Key** without restarting EDLD.
+The API key can be set at runtime via **Options → Data → Raven Colonial API Key** without restarting EDLD.
 
 ---
 
 ### Data contributions inside profiles
 
-All three sections can be scoped to a profile like any other setting:
+Each of these sections can be scoped to a profile like any other setting, as
+dotted keys under the profile's own header:
 
 ```toml
-[EDP1.EDDN]
-Enabled = true
-
-[EDP1.EDSM]
-Enabled       = true
-CommanderName = "YourCmdrName"
-ApiKey        = "your-api-key-here"
-
-[EDP1.EDAstro]
-Enabled = true
+[EDP1]
+EDDN.Enabled       = true
+EDSM.Enabled       = true
+EDSM.ApiKey        = "your-api-key-here"
+EDAstro.Enabled    = true
+Inara.Enabled      = true
+Inara.ApiKey       = "your-api-key-here"
 ```
+
+The older `[EDP1.EDDN]` sub-table form still loads, and EDLD rewrites it into
+this form the first time it reads the file, line by line, keeping every
+comment.
 
 ---
 
@@ -564,17 +748,18 @@ Enabled = true
 
 > ⚠️ **Solo mode only.** Session management terminates the Elite Dangerous game process when a trigger fires. It is **hard-gated to Solo play** — it will never act in Open or Private Group, because force-quitting in multiplayer is combat-logging under Frontier's rules. The gate is enforced at the point of termination, so even a manual activation is refused outside Solo.
 
-Disabled by default and entirely opt-in. When enabled, EDLD watches the configured triggers and quits the game — locally via process termination, or on a remote host via SSH — when one is met. See the [Session Management guide](guides/SESSION_MANAGEMENT.md) for usage, the Ctrl+K runtime toggle, and the armed/idle indicator.
+Disabled by default and entirely opt-in. Every key is hot: a change applies
+within a second of saving, with no restart. When enabled, EDLD watches the configured triggers and quits the game — locally via process termination, or on a remote host via SSH — when one is met. See the [Session Management guide](guides/SESSION_MANAGEMENT.md) for usage, the Ctrl+K runtime toggle, and the armed/idle indicator.
 
 | Key | Default | Description |
 |-----|---------|-------------|
-| `Enabled` | `false` | ❌ Master enable. With this off, every trigger is inert |
-| `QuitOnSLFDead` | `false` | ❌ Quit when your ship-launched fighter is destroyed |
-| `QuitOnLowFuel` | `false` | ❌ Quit when main-tank fuel drops to or below the percentage threshold |
+| `Enabled` | `false` | Master enable. With this off, every trigger is inert |
+| `QuitOnSLFDead` | `false` | Quit when your ship-launched fighter is destroyed in a fight — not when it is left out of range or behind by a jump (see [Session Management](guides/SESSION_MANAGEMENT.md#triggers)) |
+| `QuitOnLowFuel` | `false` | Quit when main-tank fuel drops to or below the percentage threshold |
 | `QuitOnLowFuelPercent` | `20` | Fuel percentage at or below which the fuel trigger fires |
 | `QuitOnLowFuelMinutes` | `0` | If non-zero, also require estimated burn-time remaining to be at or below this many minutes before the fuel trigger fires (more conservative). `0` disables the time condition |
 | `QuitFuelSCGraceSeconds` | `60` | Suppress fuel quits while in supercruise and for this many seconds after exiting it |
-| `QuitOnLowHull` | `false` | ❌ Quit when your ship hull drops to or below the hull threshold |
+| `QuitOnLowHull` | `false` | Quit when the hull drops to or below the hull threshold — the SRV's while you are driving one, since an SRV lost with cargo aboard is a loss too |
 | `QuitOnLowHullThreshold` | `10` | Hull percentage at or below which the hull trigger fires |
 | `RemoteKillHost` | `""` | SSH host on which to terminate the game (for a remote/secondary monitor instance). Blank terminates locally |
 | `RemoteKillUser` | `""` | SSH user for `RemoteKillHost`. Blank uses the current user |
@@ -586,8 +771,168 @@ Like any section, these can be scoped to a profile — handy for enabling termin
 [SessionMgmt]
 Enabled = false
 
-[EDP1.SessionMgmt]
-Enabled              = true
-QuitOnLowFuel        = true
-QuitOnLowFuelPercent = 15
+[EDP1]
+SessionMgmt.Enabled              = true
+SessionMgmt.QuitOnLowFuel        = true
+SessionMgmt.QuitOnLowFuelPercent = 15
 ```
+
+---
+
+## Settings documented with their features
+
+Three sections are covered in full beside the feature they configure:
+
+| Section | Where |
+|---|---|
+| `[SurfaceSurvey]` | [SURFACE_SURVEY.md — Settings](SURFACE_SURVEY.md#settings) |
+| `[Overlay]` and `[OverlayPanels]` | [STREAMER_STATS_OVERLAY.md — Settings](STREAMER_STATS_OVERLAY.md#settings) |
+
+---
+
+## Routes — `[Navigation]`
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `AutoReplot` | `true` | Plot an FSD or neutron route again from where you are, to the same destination, when you leave it or change ship |
+| `WarnWrongTarget` | `true` | Say when the system targeted is not the next on EDLD's route (one further along is taken as deliberate) |
+| `CheckPermits` | `true` | Look every plotted route's systems up on Spansh for permit locks |
+| `SurveyArrival` | `true` | On arriving at a survey stop, say what is left to do there |
+
+On the **Routes** tab in Options.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-routes.png" alt="Options → Routes, desktop window" width="640"/>
+<br><em>Options → Routes, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-routes.png" alt="Options → Routes, terminal dashboard" width="760"/></p>
+</details>
+
+## Callouts — `[Callouts]`
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `Sounds` | `true` | Play a short chime with callouts |
+| `Volume` | `70` | Their volume, percent |
+| `TargetSound` | `true` | A chime on targeting a system: never reported, not fully scanned, or done |
+| `FirstsWatch` | `true` | Undiscovered systems, first mappings, untrodden ground |
+| `CodexCallout` | `true` | Genera new to your codex in the region |
+| `UnfinishedRun` | `true` | Warn on heading for supercruise from a body with a sample run unfinished |
+| `SafeToSample` | `true` | Say when you are far enough from every earlier sample for the next |
+| `ProspectorMinerals` | `"Platinum, Painite, …"` | Minerals a prospected rock is called out for |
+| `ProspectorPercent` | `20` | …at this share of the rock or more |
+| `Motherlodes` | `true` | Call out a rock with a core |
+| `HoldWarning` | `true` | Say when the hold is 90% full, and full |
+| `RingCallout` | `true` | On dropping into a ring: its type, reserves, hotspots, and your yields in rings of that type |
+| `LimpetReminder` | `true` | Warn on undocking with a limpet controller fitted and no limpets aboard — once per ship until it next leaves with limpets. A ship with no controller is never reminded |
+| `LimpetProspector`, `LimpetCollection`, `LimpetMining`, `LimpetOperations`, `LimpetRescue`, `LimpetXeno`, `LimpetUniversal`, `LimpetRepair`, `LimpetFuelTransfer`, `LimpetHatchBreaker`, `LimpetDecontamination`, `LimpetRecon`, `LimpetResearch` | `true` | Which types of controller count: prospector, collector, the mining, operations, rescue, xeno and universal multi-limpets, repair, fuel transfer, hatch breaker, decontamination, recon and research. One switch per type, whatever its size and class |
+
+How loud each is, and whether it reaches Discord, is its level under `[LogLevels]`.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-callouts.png" alt="Options → Callouts, desktop window" width="640"/>
+<br><em>Options → Callouts, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-callouts.png" alt="Options → Callouts, terminal dashboard" width="760"/></p>
+</details>
+
+## Journal backups — `[Backups]`
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `Enabled` | `true` | Copy every new or grown journal, compressed, at startup, hourly, and when the game shuts down |
+| `Folder` | `""` | Where; blank is `journal-backups` in EDLD's data folder |
+
+Copies are never deleted. **Back up now** on the Backups tab runs one at once.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-backups.png" alt="Options → Backups, desktop window" width="640"/>
+<br><em>Options → Backups, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-backups.png" alt="Options → Backups, terminal dashboard" width="760"/></p>
+</details>
+
+## EDSM flight log — `[EDSMGaps]`
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `Days` | `30` | How far back **Find and fill gaps** looks |
+
+The button compares the jumps in your journals with EDSM's flight log and
+sends EDSM the ones it lacks, through the EDSM uploads (which must be on).
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-edsm-log.png" alt="Options → EDSM Log, desktop window" width="640"/>
+<br><em>Options → EDSM Log, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-edsm-log.png" alt="Options → EDSM Log, terminal dashboard" width="760"/></p>
+</details>
+
+## Automation — `[Automation]`
+
+Off until you turn it on. See [AUTOMATION.md](AUTOMATION.md).
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `Enabled` | `false` | Let EDLD press the game's keys at all |
+| `AssumeFocus` | `false` | For a desktop that cannot say which window has the focus |
+| `BindingsDir` | `""` | The game's `Options/Bindings` folder; blank finds it from the journal folder |
+| `AutoHonk` | `false` | Honk on arriving in a system you have never honked or mapped |
+| `HonkTrigger` | `"PrimaryFire"` | The trigger the discovery scanner is on |
+| `HonkFireGroup` | `0` | Its fire group, 1–8; 0 uses the one selected |
+| `AutoTarget` | `false` | After a supercharge on a neutron route, plot the galaxy map to the next stop |
+| `PlotScript` | `""` | The galaxy-map key sequence; blank uses the built-in one |
+| `AllowControl` | `false` | Let paired EDAM devices press keys from their Helm panel. EDLD's own Helm panel needs only `Enabled` |
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-automation.png" alt="Options → Automation, desktop window" width="640"/>
+<br><em>Options → Automation, desktop window</em>
+</div>
+
+<details>
+<summary>The same in the terminal dashboard</summary>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-automation.png" alt="Options → Automation, terminal dashboard" width="760"/></p>
+</details>
+
+## Commander dossier — `[Dossier]`
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `Enabled` | `true` | Write the dossier: a web page and Markdown files about the commander, under `<data>/commanders/<FID>/dossier/` |
+| `IncludeCurrentLocation` | `false` | Include where the commander, the current ship and the fleet carrier are now, and the carrier's jump history. Stored ships are always listed where they are kept |
+| `IncludeBalance` | `false` | Include the credit balance, total wealth, and the carrier's bank |
+
+Changes take effect without a restart. See [DOSSIER.md](DOSSIER.md).
+
+## Server mode — `[Server]`
+
+Full reference, pairing, networking and the protocol:
+[SERVER.md](SERVER.md).
+
+Serves this EDLD's dashboards to paired EDAM devices over TLS. Off unless
+`Enabled = true` or `-s` is passed.
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `Enabled` | `false` | Serve on every start, as if `-s` were passed |
+| `Port` | `28510` | TCP port. Each profile that serves at the same time needs its own |
+| `BindAddress` | `""` | Blank listens on every interface, IPv6 and IPv4 |
+| `ExternalHost` | `""` | Name or address a device uses away from home, e.g. `yourname.duckdns.org`; put into the pairing code |
+| `AllowEndSession` | `false` | Let a paired device end the game session (Solo only) |
+| `PortMapping` | `false` | Ask the router to forward `Port` by NAT-PMP or UPnP |
+| `DuckDNSDomain` | `""` | Keep this DuckDNS name pointed at your address… |
+| `DuckDNSToken` | `""` | …with this token. Never written to any log |
+
+All of these are also on the **Server** tab in Options, in both interfaces.

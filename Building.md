@@ -5,22 +5,29 @@
 EDLD runs directly from a checkout with no build step.
 
 ```sh
-git clone https://github.com/drworman/EDLD.git
+git clone https://github.com/indevlin/EDLD.git
 cd EDLD
 pip install -r requirements.txt
-python edld.py            # terminal dashboard (default)
-python edld.py --gui      # desktop window
-python edld.py --terminal # scrolling event log
+python edld.py            # EDCARS, the desktop window (default)
+python edld.py --dashg    # desktop window, Dashboard layout (or --gui)
+python edld.py --dasht    # terminal dashboard (or --tui)
+python edld.py --term     # scrolling event log (or --text)
 ```
 
-The three interfaces read the same journal, the same config and the same
+The interfaces read the same journal, the same config and the same
 per-commander data, so you can switch freely between them.
 
 ### Optional dependencies
 
-- **PySide6** is needed only for `--gui`. Without it the terminal modes work
-  normally and `--gui` exits with an explanatory message.
-- **Textual** is needed only for `--tui`. Without it `--terminal` still works.
+- **PySide6** is needed only for the desktop window — EDCARS, the default, and
+  `--dashg`. Without it the terminal modes work normally, a plain launch opens
+  the terminal dashboard and says why, and `--edcars` or `--dashg` exits with an
+  explanatory message.
+- **Textual** is needed only for `--dasht`. Without it `--term` still works.
+- **cryptography** and **segno** are needed only for server mode (`-s`, the
+  EDAM mobile app; see [SERVER.md](SERVER.md)). Without cryptography the
+  server says so and EDLD carries on without it; without segno `--pair` prints
+  the code as text instead of a QR code.
 - **psutil** is needed only for session management. Install it from your distro
   package manager rather than pip — it has C extensions:
   `sudo pacman -S python-psutil` / `sudo apt install python3-psutil` /
@@ -45,7 +52,13 @@ scripts/build_local.sh --no-package    # build and test only
 scripts/build_local.sh --dir           # directory layout instead of onefile
 scripts/build_local.sh --skip-tests    # skip the smoke tests
 scripts/build_local.sh --sign          # also sign, using SIGNING_KEY
+scripts/build_local.sh --server        # EDLD-server: no dashboards
 ```
+
+`--server` builds **EDLD-server**, the same program without either dashboard —
+no Qt, no Textual, about a fifth of the size — named `EDLD-<version>-server-…`.
+By hand it is `EDLD_VARIANT=server pyinstaller packaging/edld.spec`. See
+[SERVER.md](SERVER.md#starting-it).
 
 Artefacts land in `out/`, named exactly as the release ones are. On Windows run
 it from Git Bash or MSYS2. PyInstaller does not cross-compile, so this builds
@@ -142,23 +155,28 @@ analysis can see refers to most of its widgets.
 
 ## Releases
 
-Tag with a bare `YYYYMMDD` datestamp matching the `version` file:
+Tag with a bare `YYYYMMDD` datestamp matching the `version` file, as a signed
+tag:
 
 ```sh
-echo 20260811 > version
+echo 20261101 > version
 python3 sheets/build_bundle.py        # the sheet bundle carries the version
-git commit -am "Release 20260811"
-git tag 20260811
+git commit -am "Release 20261101"
+git tag -s 20261101 -m "Release 20261101"
 git push origin main --tags
 ```
+
+The authoritative repository is `git.indevlin.com`, mirrored to GitHub, where
+the workflow runs; see [SIGNING.md](SIGNING.md#release-flow).
 
 The `Release` workflow checks the tag matches the version file, verifies the
 checkout contains everything the build needs and that the sheet bundle was
 rebuilt for this version, then builds and smoke-tests
-binaries for Linux, Windows and macOS, signs the artefacts, and publishes a
-release with notes taken from `CHANGELOG.md` and checksums attached.
+EDLD for Linux, Windows and macOS and EDLD-server for Linux and Windows, signs
+the checksum manifest, and publishes a release with notes taken from
+`CHANGELOG.md`.
 
-A version with a suffix — `20260811-rc1` — is published as a prerelease. To
+A version with a suffix — `20261101-rc1` — is published as a prerelease. To
 build everything without publishing, run the workflow manually from the Actions
 tab with `dry_run` left on. That works from any branch, `dev` included: the
 artefacts are named from the version file and attached to the run.

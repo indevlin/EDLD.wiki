@@ -1,10 +1,60 @@
 # EDLD Roadmap
 
-Last updated: 20260906
+Last updated: 20261102
+
+---
+
+## Active
+
+**EDAM on Google Play** — EDAM is published by Indevlin, LLC as
+`com.indevlin.edam`, with this release: AdMob's banner, the consent message
+where the law asks for one, and a one-time purchase that removes the ads.
 
 ---
 
 ## Recently shipped
+
+**Server mode and EDAM** (20261102) — `edld -s`, or Options → Server, serves
+the dashboard to EDAM, the Android companion app published by Indevlin, LLC.
+In landscape it draws EDCARS as the desktop does, from the one model of each
+window the desktop and the terminal dashboard draw, with the Navigation forms
+and the buttons under each window run by EDLD. Pairing by QR code, TLS 1.3
+with keys pinned on both sides, NAT-PMP/UPnP and DuckDNS for reaching home,
+`--headless` and an EDLD-server download for running it as a service. See
+[SERVER.md](SERVER.md).
+
+**EDCARS** (20261102) — the desktop window drawn as a console, and the default
+interface: a header band, a rail of seven sections, one to three windows
+framed in each. See [EDCARS.md](EDCARS.md).
+
+**The Helm panel** (20261102) — the game's controls and EDLD's automation as
+buttons, grouped by what they are for: a section of EDCARS, a strip along the
+foot of the Dashboard on the desktop and in the terminal, and a section or a
+page on EDAM. See [AUTOMATION.md](AUTOMATION.md#the-helm-panel).
+
+**Routes and surveys** (20261102) — routes plotted with the ship's own drive
+and fuel, checked as they are followed; Road to Riches, Exomastery and trade
+survey routes; systems nearby and the nearest service; unsold discoveries
+watched; callouts with chimes for firsts, exobiology and mining.
+
+**Automation** (20261102) — auto honk and the next stop after a supercharge,
+through the commander's own bindings, on their own or from the Helm panel.
+See [AUTOMATION.md](AUTOMATION.md).
+
+**Commander dossier** (20261102) — a self-contained web page and Markdown files
+per commander, kept current from the journals: the fleet with every ship's
+fitting, stored ships included, stored modules, engineering, the fleet carrier,
+ring hotspots by refinement rate, surface deposits and on-foot kit. Journals are
+read incrementally and what is learned is kept, so it outlives old journals.
+See [DOSSIER.md](DOSSIER.md).
+
+**Overlay visibility tweaks** (20261102) — five independent switches that keep
+the streamer overlay readable over any scene in any theme, custom themes
+included. See [STREAMER_STATS_OVERLAY.md](STREAMER_STATS_OVERLAY.md#visibility-tweaks).
+
+**Unknown Credits** (20261102) — money the game pays without a journal event,
+PowerPlay care packages among it, found by reconciling the balance and counted
+as income. See [CONFIGURATION.md](CONFIGURATION.md#unknown-credits).
 
 **Cargo manifest accuracy** (20260914) — the hold is now followed from
 `Cargo.json` rather than inferred from journal events, journals are selected by

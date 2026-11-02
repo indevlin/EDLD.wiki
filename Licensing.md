@@ -23,7 +23,11 @@ proprietary. Keep the copyright notice.
 | certifi | MPL 2.0 | yes — CA bundle, shipped unmodified as data |
 | miniaudio (pyminiaudio) | MIT; bundled C libraries public domain / MIT-0 | yes |
 | cffi | MIT | yes |
+| cryptography (with its OpenSSL) | Apache 2.0 or BSD 3-Clause; OpenSSL Apache 2.0 | yes — server mode |
+| segno | BSD 3-Clause | yes — server mode |
 | PyInstaller | GPL 2.0 with bootloader exception | bootloader only, under its exception |
+| JetBrains Mono (font) | SIL OFL 1.1 | yes — `fonts/`, with `OFL.txt` beside it |
+| Euro Caps (font) | freeware | yes — `fonts/`; also embedded in the dossier's web page |
 
 Only PySide6 constrains how EDLD is packaged. certifi is MPL 2.0, whose
 copyleft is file-level: it attaches to the covered files, not to a work that
@@ -71,7 +75,7 @@ that permits recombining it with a modified version of the library.
 
 This is where a Python application is in an unusually comfortable position.
 "Relinking" for EDLD is not a link step at all — it is `pip install PySide6` and
-`python edld.py --gui`. Since:
+`python edld.py`. Since:
 
 - the complete source is public under the MIT licence,
 - the exact PyInstaller specification used for the official binaries is in
@@ -116,9 +120,10 @@ open is by far the easier path.
 ## A note on the terminal interface
 
 The terminal dashboard uses Textual, which is MIT and carries no such
-conditions. A build that ships only `--tui` and `--terminal` would have no LGPL
-obligations at all. The official binaries include the desktop interface, so they
-do.
+conditions. A build that ships only `--dasht` and `--term` would have no LGPL
+obligations at all. The official EDLD binaries include the desktop interface, so
+they do. EDLD-server, the build for server mode, has no Qt and no dashboards, so
+it has none.
 
 ## Adding a dependency
 

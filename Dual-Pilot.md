@@ -127,7 +127,7 @@ edp2   # authenticate second account, then close everything
 
 ---
 
-## ## Step 5 — EDLD profiles
+## Step 5 — EDLD profiles
 
 EDLD's profile system is built for exactly this. In `~/.local/share/EDLD/config.toml`,
 add a section per pilot:
@@ -150,6 +150,15 @@ distinguishable at a glance.
 
 The launch scripts already pass `-p EDP1` and `-p EDP2` respectively, so each
 EDLD instance loads the correct profile automatically.
+
+Each commander also gets its own data folder, so session figures, career,
+fittings and the [dossier](../DOSSIER.md) never mix. Two settings need to differ
+when both pilots use them at once:
+
+- **Server mode** — give each profile its own `Server.Port`, for example
+  `28510` and `28511`, and pair each device with the pilot it should show.
+- **The overlay** — both instances draw on the same screen, so place each
+  pilot's panels in different zones, or turn the overlay on for one only.
 
 ---
 
@@ -200,4 +209,4 @@ Each pilot runs a completely independent game instance and EDLD instance. Journa
 
 ---
 
-*Guide by CMDR MERRICK CALBRUIN
+*Guide by CMDR MERRICK CALBRUIN*

@@ -1,6 +1,6 @@
 # EDLD Roadmap
 
-Last updated: 20261102
+Last updated: 20261105
 
 ---
 
@@ -10,9 +10,25 @@ Last updated: 20261102
 `com.indevlin.edam`, with this release: AdMob's banner, the consent message
 where the law asks for one, and a one-time purchase that removes the ads.
 
+**Fast start-up** (in development) — the journal index, the career scan's
+checkpoint, the window opening before the history is read, and the last
+session shown while the journals load: an everyday start in about two
+seconds instead of nine, no longer growing with the history
+([Start-up](STARTUP.md)).
+
 ---
 
 ## Recently shipped
+
+**EDCARS consoles** (20261105) — EDCARS drawn as ORDER, an Imperial fleet
+console; REBEL, a Rebel ops board; or ROGUE, an independent freighter's
+cockpit, beside its own dress, each with a theme of the same name, on the
+desktop and on EDAM. Options and every dialog opened from EDCARS wear the
+console too. See [EDCARS.md](EDCARS.md#consoles).
+
+**Options in a column** (20261105) — every page of Options in one column down
+the left, in the desktop window and the terminal, the components' pages in
+alphabetical order. A row of sixteen tabs no longer fitted either.
 
 **Server mode and EDAM** (20261102) — `edld -s`, or Options → Server, serves
 the dashboard to EDAM, the Android companion app published by Indevlin, LLC.

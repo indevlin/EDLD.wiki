@@ -76,6 +76,11 @@ What the EDAM app itself does is covered by the
 * Everything EDLD keeps: config, per-commander data, the body catalogue, the
   surface survey, the commodity catalogue, the [dossier](https://github.com/indevlin/EDLD/blob/main/docs/DOSSIER.md) and the
   logs, in EDLD’s data directory.
+* What makes starting quick: an index of where each event is in your journals
+  (positions and event names, not their contents), the career figures as
+  they stood after your older journals, and what each window last showed —
+  in EDLD’s data directory and your commander’s data folder
+  ([how](https://github.com/indevlin/EDLD/blob/main/docs/STARTUP.md)).
 * Credentials — API keys, tokens, the Discord webhook — in `config.toml` and
   your commander’s data folder. The diagnostic log records whether each one is
   set, never its value, and a DuckDNS token is never written to any log.

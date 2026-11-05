@@ -154,6 +154,57 @@ Opening the section, or clearing the alerts, settles the pill.
 
 ---
 
+## Consoles
+
+EDCARS can be drawn as four consoles. The layout is the same in all of them —
+the band and the strip of facts, the rail of seven sections, the same windows
+framed in the same places, the radio along the foot, the same shortcuts and
+the same alerts. What differs is how the band, the pills and the frames are
+drawn, and the faces the chrome is set in. **Options → Appearance →
+*EDCARS: console*** chooses one (`[UI] Console`), from the next start.
+
+| Console | | Chrome |
+|---------|---|--------|
+| **EDCARS** | The band and the elbow, pills down the rail | Euro Caps |
+| **ORDER** | An Imperial fleet console: grey steel pills each with an indicator light, a black band over a rule of the accent, readouts behind chamfered black glass, a bank of panel lights over the rail | Rajdhani |
+| **REBEL** | A Rebel ops board: a cream band between an orange elbow and an amber cap, cream console pills with round lamps, each window's screen set in a cream bezel under a label plate | Saira Condensed |
+| **ROGUE** | An independent freighter's cockpit: worn plate and rivets, the title glowing on an amber CRT, each section a strip of masking tape with a lamp and a toggle switch, windows in rounded CRT bezels, a rust patch where the rail runs out | VT323, labels in Permanent Marker |
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/edcars-order.png" alt="EDCARS as ORDER" width="900"/><br><em>ORDER, with the order theme</em><br><br>
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/edcars-rebel.png" alt="EDCARS as REBEL" width="900"/><br><em>REBEL, with the rebel theme</em><br><br>
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/edcars-rogue.png" alt="EDCARS as ROGUE" width="900"/><br><em>ROGUE, with the rogue theme</em>
+</div>
+
+A console's panels are its own paint: ORDER's steel, REBEL's cream and
+ROGUE's plate, tape and rust stay as they are whatever the theme. The
+lights, the screens and the text are the theme's, so any theme — custom ones
+included — can be worn by any console, and each of the three has a theme of
+its own name made to match it (see [THEMING.md](THEMING.md#built-in-themes)).
+The section's pill lights its lamp, throws its toggle on ROGUE, and an
+urgent alert turns the Alerts lamp red.
+
+Options and every dialog opened from the window — the sell table, search,
+the deposit form, About, the radio's station forms and the confirmation boxes —
+are dressed as the console too: Options picks its pages from the console's
+own pills, and every dialog's headings, Apply / OK / Cancel buttons and
+scrollbars are the console's. Opened from the Dashboard, they keep the theme's
+plain look.
+
+The three names are homages, not borrowings: no insignia, no alien
+lettering, no names from anywhere but Elite. The faces are free: Rajdhani,
+Saira Condensed and VT323 under the SIL Open Font License, Permanent Marker
+under the Apache License 2.0, each shipped in `fonts/` with its licence (see
+[THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md)).
+
+EDAM draws all four. Its **Settings → Console** follows EDLD by default —
+the header says which console EDLD wears and names all four (`console`, see
+[SERVER.md](SERVER.md#header)) — or keeps one of its own. In landscape and on
+tablets each is drawn as the desktop draws it; in portrait the layout is
+EDCARS's portrait one, in the console's paint and faces.
+
+---
+
 ## Themes
 
 EDCARS draws from the theme like everything else: the band, rail and frames are
@@ -221,6 +272,10 @@ does not pulse.
 
 "EDCARS" is spelled in exactly one place: `EDCARS_NAME` in `core/edcars.py`,
 and "Helm", the panel's name, in one other: `HELM_NAME` in `core/helm.py`.
+The consoles' names likewise: `ORDER_NAME`, `REBEL_NAME` and
+`ROGUE_NAME`, beside `EDCARS_NAME`, stored and sent as their ids. How each
+console draws is `gui/consoles.py`: one class per console, overriding the
+band, the rail's foot, the pills, the frames and its style sheet.
 Options, the wire and EDAM all take them from there, and a test fails if any
 other source file writes either out. What `config.toml` stores and the wire
 carries is the id `edcars`, which nobody reads, so a rename never has to

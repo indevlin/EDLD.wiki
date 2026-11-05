@@ -28,6 +28,8 @@ proprietary. Keep the copyright notice.
 | PyInstaller | GPL 2.0 with bootloader exception | bootloader only, under its exception |
 | JetBrains Mono (font) | SIL OFL 1.1 | yes — `fonts/`, with `OFL.txt` beside it |
 | Euro Caps (font) | freeware | yes — `fonts/`; also embedded in the dossier's web page |
+| Rajdhani, Saira Condensed, VT323 (fonts) | SIL OFL 1.1 | yes — `fonts/`, each with its `OFL-<name>.txt` beside it |
+| Permanent Marker (font) | Apache 2.0 | yes — `fonts/`, with `LICENSE-PermanentMarker.txt` beside it |
 
 Only PySide6 constrains how EDLD is packaged. certifi is MPL 2.0, whose
 copyleft is file-level: it attaches to the covered files, not to a work that

@@ -87,7 +87,7 @@ dossier, nor in `dossier.json`.
 
 ## When it is written
 
-* At startup, in the background.
+* Twenty seconds after startup, in the background, once the start is over.
 * Fifteen seconds after anything changes that a page shows — a fitting, a ship
   stored, transferred or sold, a carrier update — so a burst of changes is one
   rewrite.

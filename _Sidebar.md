@@ -23,6 +23,7 @@
 - [[Roadmap|Roadmap]]
 - [[Server|Server]]
 - [[Signing|Signing]]
+- [[Startup|Startup]]
 - [[Streamer-Stats-Overlay|Streamer Stats Overlay]]
 - [[Surface-Survey|Surface Survey]]
 - [[Terminal-Output|Terminal Output]]

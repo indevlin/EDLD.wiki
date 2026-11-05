@@ -49,7 +49,7 @@ All game state flows through a unified `DataProvider` — CAPI when authenticate
 | 📊 **Session Statistics** | Tabbed activity dashboard — Combat, Trade, Mining, Exploration, Missions, Exobiology, Odyssey (on foot, SRV, settlements, taxis), PowerPlay and Income — showing totals and /hr rates |
 | 🖵 **Terminal Dashboard** | Full terminal dashboard with all panels. Runs on any machine with Python and a modern terminal |
 | 🖥️ **Desktop Window** | The same dashboard as a native PySide6 window on Linux, Windows and macOS, with resizable columns, real menus, and full platform window controls |
-| 🎛️ **EDCARS** | The default interface, for the desktop window and EDAM: a console with a header band that keeps the commander and squadron, vessel, cargo, location, fuel, hull, game mode and the local time in view, and a rail of sections — Command, Helm, Fleet, Exploration, Objectives, Career, Alerts — each one to three framed windows. An urgent alert pulses the Alerts pill, or switches to it ([guide](Edcars)) |
+| 🎛️ **EDCARS** | The default interface, for the desktop window and EDAM: a console with a header band that keeps the commander and squadron, vessel, cargo, location, fuel, hull, game mode and the local time in view, and a rail of sections — Command, Helm, Fleet, Exploration, Objectives, Career, Alerts — each one to three framed windows. An urgent alert pulses the Alerts pill, or switches to it. Four consoles to dress it in: EDCARS's own, ORDER (an Imperial fleet console), REBEL (a Rebel ops board) and ROGUE (an independent freighter's cockpit), each with a matching theme, on the desktop and on EDAM; Options and every dialog wear the console too ([guide](Edcars)) |
 | 🛡️ **Alerts** | Shield drops, hull damage, fighter loss, ship destruction, fleet-carrier jumps scheduled, cancelled and completed, its jump cooldown over and an upkeep it cannot cover, and an expired Frontier login. Auto-clear on login and docking, plus a manual clear button. Each alert type has its own level: off, local only, Discord, or Discord with a ping |
 | ⛽ **Fuel Monitoring** | Warn and critical thresholds for fuel percentage and estimated time remaining |
 | 🚨 **Security & Cargo Events** | Cargo scans, police scans, security attacks, low-value cargo notices |
@@ -79,7 +79,7 @@ All game state flows through a unified `DataProvider` — CAPI when authenticate
 | 🔐 **CAPI Authentication** | OAuth2 to Frontier's Companion API for authoritative fleet roster, market prices, fleet carrier finance, and squadron identity |
 | 🌐 **Data Contributions** | Opt-in journal uploading to EDDN, EDSM, EDAstro, and Inara |
 | 🏗️ **Colonisation Tracking** | Construction site resource requirements, delivery progress, and Raven Colonial integration (experimental) — in the Objectives window's second tab |
-| 🎨 **Themes** | Nine built-in colour themes (Elite Dangerous orange, and EDLD default, dark, green, blue, purple, red, yellow, light) plus a documented template for custom themes — all render in both the terminal and desktop interfaces, and on a paired EDAM device |
+| 🎨 **Themes** | Twelve built-in colour themes (Elite Dangerous orange; EDLD default, dark, green, blue, purple, red, yellow and light; and ORDER, REBEL and ROGUE, made for EDCARS's consoles) plus a documented template for custom themes — all render in both the terminal and desktop interfaces, and on a paired EDAM device |
 | 🔌 **Components and Profiles** | Every feature is a self-contained component in `components/`, with its data kept per commander. Named config profiles override any setting for one commander or one machine, selected with `-p` or automatically by commander name |
 | 🔍 **Search Modals** | Searchable pickers for home location and Spansh target market, in both interfaces |
 | ⛏️ **Surface Mining Survey** | Planetary deposits recorded automatically as you work them — position joined from `Status.json`, because the game emits no event that carries one. Bodies surveyed from their DSS signal count, deposits confirmed by driving onto them, depletion kept as a dated history rather than a deletion or an amount. Ctrl+D adds or edits the deposit underfoot, resolved by proximity, with free-text notes for the next commander |
@@ -273,6 +273,7 @@ UserID = 123456789012345678
 | [Streamer Stats Overlay](Streamer-Stats-Overlay) | The in-game overlay: panels, placement, appearance, and diagnostics |
 | [Automation](Automation) | Auto honk, the next route stop after a supercharge, the Helm panel, and setting up key presses |
 | [Server Mode](Server) | Serving the EDAM mobile app: starting it, pairing, reaching EDLD from away, security, and the protocol |
+| [Start-up](Startup) | How EDLD starts in a second or two: the journal index, the career scan's checkpoint, and the last session shown while the journals load |
 | [Mission Bootstrap](Mission-Bootstrap) | How EDLD reconstructs mission state on startup |
 | [Roadmap](Roadmap) | Active, near-term, and deferred work |
 | [Exploration / Exobiology plan](Exploration-Exobiology-Plan) | Historical: how the body data layer was designed |

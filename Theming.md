@@ -1,6 +1,6 @@
 # EDLD Theming
 
-EDLD ships nine built-in colour themes and supports user-defined custom
+EDLD ships twelve built-in colour themes and supports user-defined custom
 themes.  A theme is just a palette — a small set of colour values.  All
 structural rules (layout, spacing, borders) are fixed in the UI and are not
 part of a theme, so switching themes only changes colours.
@@ -60,6 +60,12 @@ terminal dashboard or the terminal text.
 | `default-red` | Red `#cc3333` |
 | `default-yellow` | Yellow `#d4a017` |
 | `default-light` | Light background variant |
+| `order` | Red `#e03a2f` on black glass, white readouts — made for the [ORDER](EDCARS.md#consoles) console |
+| `rebel` | Orange `#e8762c`, cream text on green-tinted screens in a navy room — made for [REBEL](EDCARS.md#consoles) |
+| `rogue` | Amber CRT phosphor `#ffb347` on slate — made for [ROGUE](EDCARS.md#consoles) |
+
+The last three are made for EDCARS's consoles of the same names, and work
+anywhere: the Dashboard window and the terminal dashboard wear them too.
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/themes.png" alt="The built-in themes side by side" width="900"/>

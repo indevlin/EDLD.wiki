@@ -347,7 +347,7 @@ and inside its validity dates; self-signed is expected.
 Connect presenting the device certificate, then:
 
 ```json
-→ {"t":"hello","v":1,"app":"edam","appVersion":"20261102"}
+→ {"t":"hello","v":1,"app":"edam","appVersion":"20261105"}
 ← {"t":"welcome","v":1,"server":{"name":...,"edld":"20260923"},
    "device":{"id":...,"name":...},"features":["snapshot","panels","end_session","press","tool","action"]}
 ← {"t":"snapshot","v":1,"seq":12,"ts":"...","header":{...},"panels":[...]}
@@ -417,8 +417,18 @@ it, and `edcars` is what a device needs to draw [EDCARS](EDCARS.md) the way the
 desktop window does — sent whatever EDLD's own style, because a device can
 choose EDCARS by itself:
 
+`console` is the console EDCARS is dressed as (Options → Appearance →
+*EDCARS: console*; see [EDCARS.md](EDCARS.md#consoles)): `edcars`, `order`,
+`rebel` or `rogue`. It is a field of its own rather than part of
+`style`, which stays `edcars` for all four, so a device that knows only
+EDCARS goes on drawing EDCARS. `consoles` names all four, in Options' order,
+so a device offers the same choice without spelling a name itself.
+
 ```json
 "style":{"id":"edcars","name":"EDCARS"},
+"console":{"id":"order","name":"ORDER",
+           "consoles":[{"id":"edcars","name":"EDCARS"},{"id":"order","name":"ORDER"},
+                       {"id":"rebel","name":"REBEL"},{"id":"rogue","name":"ROGUE"}]},
 "edcars":{"name":"EDCARS",
         "title":"CMDR MERRICK CALBRUIN // MINING AND LOGISTICS LTD [MALL]",
         "titles":["CMDR MERRICK CALBRUIN // MINING AND LOGISTICS LTD [MALL]",

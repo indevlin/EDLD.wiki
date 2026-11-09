@@ -35,7 +35,7 @@ digest gives the same guarantee for any file, and one signature check covers
 the whole release. Verification is therefore two steps:
 
 1. The signature on `EDLD-<version>.sha256` is valid for a key in
-   `signing/allowed_signers`, under the identity `releases@indevlin.com`.
+   `signing/allowed_signers`, under the identity `indevlin-vcs@indevlin.com`.
 2. Your file's SHA-256 matches its line in that manifest.
 
 **Step 2 is worthless without step 1.** Anyone who alters an artefact can
@@ -44,7 +44,7 @@ re-sign it. Never check a digest against a manifest whose signature you have
 not verified.
 
 The Windows and macOS binaries may also carry a platform code signature
-(Authenticode, and Apple notarisation), which your operating system checks by
+(Authenticode, and Apple notarization), which your operating system checks by
 itself. The signature here is independent of that and can be verified on any
 platform.
 
@@ -69,7 +69,7 @@ then checks the signature and the digests.
 #    anything at all
 ssh-keygen -Y verify \
     -f signing/allowed_signers \
-    -I releases@indevlin.com \
+    -I indevlin-vcs@indevlin.com \
     -n edld.release \
     -s EDLD-20261009.sha256.sig \
     < EDLD-20261009.sha256
@@ -89,7 +89,8 @@ still on the releases page is listed in `signing/allowed_signers`. Their
 fingerprints:
 
 ```
-SHA256:cLyptjOnhuQWARi4TGvLp1Gr3VCqx6MFE+KtWEY5KXI  indevlin-edld-release (ED25519)  current
+SHA256:fQaV3r44Ilmjd2RXNN70SDuDcfh/NjKZ7EQHS6p4YKo  indevlin-vcs@indevlin.com (ED25519)  current
+SHA256:cLyptjOnhuQWARi4TGvLp1Gr3VCqx6MFE+KtWEY5KXI  indevlin-edld-release (ED25519)  retired
 ```
 
 Check before trusting: `ssh-keygen -lf signing/id_ed25519_signing.pub` must
@@ -98,10 +99,10 @@ list, so compare against something you did not download alongside it — this
 page on the primary server, git.indevlin.com. `scripts/verify_release.sh`
 carries the same list and checks it for you.
 
-`releases@indevlin.com` is a label, not an address anything is sent to or
+`indevlin-vcs@indevlin.com` is a label, not an address anything is sent to or
 checked against. An SSH signature records a key and a namespace and nothing
 about a person, which is also why relabelling a key — as happened when EDLD
-moved from `drworman/EDLD` to `indevlin/EDLD` — leaves every signature it made
+moved to the `indevlin` organization — leaves every signature it made
 valid.
 
 ---
@@ -171,7 +172,7 @@ Actions, on `indevlin/EDLD`):
 |---|---|
 | `SIGNING_KEY` | The release private key: ed25519, no passphrase, whose public half is `signing/id_ed25519_signing.pub` |
 
-The signing identity is not a secret; it is `releases@indevlin.com`, set in
+The signing identity is not a secret; it is `indevlin-vcs@indevlin.com`, set in
 the workflow and in `signing/allowed_signers`. The `SIGNING_IDENTITY` secret
 older workflows read is not used by this one. A run uses the workflow file in
 the commit it builds, so keep that secret until `main` and `dev` both carry
@@ -188,7 +189,7 @@ ssh-keygen -t ed25519 -N "" -C indevlin-edld-release -f ~/indevlin-edld-release
 
 # 2. The repository: the new public key, and the new key added to the list
 cp ~/indevlin-edld-release.pub signing/id_ed25519_signing.pub
-echo "releases@indevlin.com namespaces=\"edld.release\" $(cat ~/indevlin-edld-release.pub)" \
+echo "indevlin-vcs@indevlin.com namespaces=\"edld.release\" $(cat ~/indevlin-edld-release.pub)" \
     >> signing/allowed_signers
 ssh-keygen -lf ~/indevlin-edld-release.pub      # the new fingerprint
 ```

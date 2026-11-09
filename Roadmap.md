@@ -1,6 +1,6 @@
 # EDLD Roadmap
 
-Last updated: 20261105
+Last updated: 20261108
 
 ---
 
@@ -10,15 +10,29 @@ Last updated: 20261105
 `com.indevlin.edam`, with this release: AdMob's banner, the consent message
 where the law asks for one, and a one-time purchase that removes the ads.
 
-**Fast start-up** (in development) — the journal index, the career scan's
-checkpoint, the window opening before the history is read, and the last
-session shown while the journals load: an everyday start in about two
-seconds instead of nine, no longer growing with the history
-([Start-up](STARTUP.md)).
-
 ---
 
 ## Recently shipped
+
+**The Mining window and ring hotspots** (20261108) — Ring Hotspots, read from
+every ring the Detailed Surface Scanner has mapped, and Surface Sites, each a
+filterable table edited in place, in a window of its own and a section of
+EDCARS and EDAM. Hotspots are shared on the survey sheet, whose layout v4
+renames Deposits to Surface Sites. See [SURFACE_SURVEY.md](SURFACE_SURVEY.md).
+
+**Every mission on the board** (20261108) — the Missions tab shows each kind of
+mission in a table of its own, rebuilt from the journals at every login, with
+the ore a mining mission needs that is already in the hold or on your own
+carrier.
+
+**Uploads when things happen** (20261108) — EDSM, EDAstro and Inara receive
+events at every dock and undock, jump, ship or vehicle change, death and
+loadout change.
+
+**Fast start-up** (20261105) — the journal index, the career scan's
+checkpoint, the window opening before the history is read, and the last
+session shown while the journals load: an everyday start in about two seconds
+instead of nine, no longer growing with the history ([Start-up](STARTUP.md)).
 
 **EDCARS consoles** (20261105) — EDCARS drawn as ORDER, an Imperial fleet
 console; REBEL, a Rebel ops board; or ROGUE, an independent freighter's
@@ -78,10 +92,10 @@ filename rather than modification time, and the SRV's hold is restored at
 startup. Each of these was a case of the manifest disagreeing with the game;
 see the changelog for what each one looked like from the outside.
 
-**Sell table and commodity catalogue** (20260912) — `Ctrl+S` in either
+**Sell table and commodity catalog** (20260912) — `Ctrl+S` in either
 interface opens what the quoted market pays for each commodity, most valuable
 first, on a Mineable tab with All Items behind it. The same table is written
-beside the catalogue as Markdown and HTML on every market read.
+beside the catalog as Markdown and HTML on every market read.
 
 Two decisions in there are worth keeping if this is extended. Carrier markets
 are excluded everywhere the table is concerned — they are player-run and
@@ -89,7 +103,7 @@ mobile, and the test is a substring match on the station type rather than a
 list, because Frontier writes `FleetCarrier` and Spansh writes `Drake-Class
 Carrier`. And a commodity with no galactic average is dropped from the table
 rather than shown: stations quote a sell price for carrier-only goods that no
-NPC will honour, which otherwise put a Titan Maw tissue sample near the top of
+NPC will honor, which otherwise put a Titan Maw tissue sample near the top of
 almost every market in the bubble.
 
 What can be mined lives in `data/mining.py` and is mostly category rather than
@@ -113,7 +127,7 @@ is on screen at once and rearranging swaps two windows rather than hiding one.
 
 Assets became tabs on Commander, Exobiology nested under the body it describes
 in Exploration, Cargo and Engineering became tabs on Ship, missions and
-colonisation became the Objectives window, Session became Career's first tab,
+colonization became the Objectives window, Session became Career's first tab,
 and Crew / SLF merged with Alerts. Hull, shields and fuel live on Commander's
 Info tab, which is the default view and therefore the one place they cost
 nothing to reach.
@@ -125,7 +139,7 @@ current defaults and rewritten once, on the next launch.
 **Spansh fleet-carrier routing** (20260905) — carrier routing works. The endpoint and parameter names had been correct all
 along; the two list-shaped parameters were being sent as JSON strings where
 Spansh's form parser expects repeated bare keys — jQuery's `traditional`
-serialisation — so a job was accepted with `HTTP 202` and then had no
+serialization — so a job was accepted with `HTTP 202` and then had no
 destination to route to. Routes come back with full per-jump fuel planning:
 tritium burned, tank level on arrival, restock stops and amounts, and which
 systems have a market or a pristine icy ring to mine.

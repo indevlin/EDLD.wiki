@@ -1,10 +1,22 @@
 # EDLD Mission Bootstrap
 
 EDLD tracks two mission views. The general board records every mission you
-accept, of any type, and drops it when it is completed, failed or abandoned;
-that needs no bootstrap because it is rebuilt from the journal as it replays.
-The massacre stack is the one that does, because it has to know reward values
-to be useful.
+have, of any type: what it asks for, where, by when, and whether it is ready
+to turn in. The massacre stack sums the massacres by source faction. Both
+need a bootstrap, because the game's `Missions` event at login lists each
+active mission's ID, name and time left, and nothing else.
+
+At every `Missions` snapshot the board is rebuilt from the journal index:
+each active mission's `MissionAccepted`, wherever in the journals it is, then
+every `MissionRedirected` and `CargoDepot` for those missions since, up to the
+snapshot. What follows the snapshot is replayed or arrives live. So a
+delivery shows the tons delivered so far and a redirected mission shows as
+ready, however long EDLD was closed. A mission whose acceptance is no longer
+in the journals still appears, from what the snapshot says: its name, its
+type, and its deadline. Before this, the board was filled only from
+`MissionAccepted` as it happened, and emptied at every `LoadGame`, so after
+a relog or a restart it held nothing accepted in an earlier session, which
+is why the Missions tab only ever showed massacres.
 
 When EDLD starts, it needs to know which massacre missions you have active and what they're worth. The game's `Missions` journal event at login contains the active mission list but frequently omits reward values — and if EDLD is launched mid-session, that event may not appear in the current journal at all.
 
@@ -14,8 +26,24 @@ This means your stack value and completion count are accurate from the moment mo
 
 ---
 
-## Kill Credit Limitation
+## Why the stack does not count kills
 
-The journal does not provide enough information to accurately attribute kills to specific missions when multiple missions share the same target faction. The `MissionRedirected` event is the only reliable signal that a mission's kill quota has been fully met.
+The massacre table reports missions done of missions held (`01 / 05`), not
+kills made. Counting kills was tried twice, and both times the figure fell
+behind the game's own mission screen.
 
-As a result, EDLD tracks **completion count** (missions redirected / total active) rather than incremental kill credit per mission. Stack value and completion count are accurate; per-mission kill progress is not tracked.
+The game credits a kill to the oldest unfinished mission of each source
+faction, and writes a `Bounty` for only some of the kills it credits. Over
+every massacre stack in the journals the second attempt was checked against
+(178 redirects), the bounties covered about seven kills in ten; at the moment
+a mission redirected there was often no `Bounty` at all. The kills without
+one leave no other trace either: across all those journals, a ship of a
+target faction seen at zero hull without a bounty happened once. On the Wolf
+359 stack of 6 November the game showed 12 of 45 while the journal held 10
+bounties, one of them that single zero-hull sighting and the other nothing at
+all.
+
+`MissionRedirected` is exact: it is written the moment a mission reaches its
+count. So that is what the stack reports. Anchoring a kill count on redirects
+was tried too: it never read high, but with one 45-kill mission there is no
+redirect until the end, so it could still only lag.

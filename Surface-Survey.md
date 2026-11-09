@@ -27,7 +27,7 @@ how dense the seam is, how many rigs the site took. Those are typed.
 | `SAASignalsFound` | How many mining location signals a body has, before any has been visited |
 | `MiningRefined` in an SRV | A deposit at the current position, with a running refine count |
 | Driving within 25 m | Confirmation that a known deposit is still there |
-| `Scan`, or the exploration catalogue | The body's class, gravity, radius, atmosphere and volcanism |
+| `Scan`, or the exploration catalog | The body's class, gravity, radius, atmosphere and volcanism |
 
 Depletion is kept as dated history rather than a deletion. "Empty on the
 twelfth" is worth more to whoever reads it next than a missing row.
@@ -85,6 +85,39 @@ deposit's identity, and altering it would leave the id pointing at something
 else on every sheet that already has the row. A wrong commodity is retired by
 flagging it as test data and recording the right one.
 
+## The Mining window
+
+The **Mining** window (its own section in EDCARS, `Ctrl+6`; in the Dashboard,
+choose it for a large position in Options → Display) has two tabs, each a
+table with a filter box that matches any column.
+
+**Surface Sites** lists every deposit in the local survey store, the same
+columns as the shared sheet: system, body, gravity, mining site, commodity,
+amount, density, rigs, depleted on and notes.
+
+**Ring Hotspots** lists every ring hotspot: system, body, ring, ring type,
+reserve level, commodity, overlap and note. A hotspot is recorded when the
+Detailed Surface Scanner maps a ring (`SAASignalsFound`), one row per commodity;
+the ring type and the reserve level come from the planet's scan, whichever
+arrives first. Journals from before EDLD knew about hotspots are read once at
+startup, so rings you mapped long ago are listed too. Overlap is what shares
+the hotspot's location — a resource extraction site (`Resource [LOW]`,
+`[HIGH]`, `[HAZ]`, or `[BLANK]` for an unrated one) or another hotspot
+(`Hotspot [NOTE]`, with that hotspot's commodity in Note). **Add hotspot…**
+records one no scan did.
+
+On the desktop and in EDCARS the tables sort on any column. Every row ends in an
+**Edit** button that opens the whole form for that row; double-click a cell to
+change it in place (choices offer the game's levels). In the terminal dashboard
+each row ends in **Edit ›**, and a row opens the same form. A change is stamped
+and published like any other correction; what identifies a row — the commodity
+of a site, and the system, body, ring and commodity of a hotspot — stays as
+recorded. EDAM shows both tables, filters included, but edits nothing.
+
+Gravity and the system name come from the exploration catalog. EDLD fills them
+at startup for any deposit missing them, so a body scanned after the deposit was
+recorded catches up on the next launch; a body never scanned shows a blank.
+
 ## Identity and duplicates
 
 Two sightings are the same deposit when they share system, body and commodity
@@ -103,7 +136,7 @@ The commodity is matched on the game's own symbol, whatever it was called when
 it was recorded: the form takes the name the game shows — *Low Temp. Diamonds*
 — and EDLD resolves it to the symbol a refine carries,
 `lowtemperaturediamond`. Display names are learned from every refine and from
-the market catalogue, so a commodity added to the game after this release is
+the market catalog, so a commodity added to the game after this release is
 resolved too once one has been refined or seen in a market.
 
 If a store already holds one site as several deposits, EDLD folds them together
@@ -123,7 +156,9 @@ a squadron leader has to hand out. Setup is in
 [`sheets/README.md`](../sheets/README.md). The sheet's owner pastes one file,
 `sheets/Loader.gs`, once; after that the sheet installs and upgrades its own
 code and layout from its **ED Dashboard → Upgrade…** menu, keeping its data,
-URL and token.
+URL and token. The sheet has a **Surface Sites** tab (called Deposits before
+layout v4) and a **Ring Hotspots** tab; Upgrade renames the first and adds the
+second.
 
 It reads as well as writes. Arriving at a body, EDLD asks the sheet what is
 known about it and merges the answer in, so the in-game compass can point at
@@ -141,6 +176,9 @@ Some rules worth knowing:
 - **Duplicate checking happens in the sheet**, not in EDLD. Only the sheet knows
   what is in the sheet, and several commanders writing to one of them cannot see
   each other's local stores.
+- **Hotspots come down by system.** Arriving in a system fetches the sheet's
+  hotspots for it, once per session. A newer overlap and note replace yours;
+  otherwise they only fill what yours leaves blank.
 - **Imported rows are never sent back up.** Otherwise every commander
   re-publishes every other commander's finds and the sheet spends its write
   quota echoing itself.
@@ -148,7 +186,8 @@ Some rules worth knowing:
   fills fields yours does not have — except an amount or density somebody
   corrected more recently than yours, and a newer note.
 - **Depletion dates merge by date.** The latest wins, whoever sent it.
-- **Deposits publish when you leave a body**, or on **Ctrl+G**. Sheets allows
+- **Deposits publish when you leave a body**, hotspots when you dock, jump or
+  leave a body, and both on **Ctrl+G**. Sheets allows
   roughly sixty writes a minute and one real session produced 608 refine events.
 - **Nothing is marked published until the sheet confirms it.** A transport
   error, an error page, a bad token or a partial write all leave the rows
@@ -159,10 +198,10 @@ Some rules worth knowing:
 Most of a squadron will open the sheet rather than run EDLD. For them there is
 a template, `sheets/Mining_Dashboard.xlsx`: filter by system or commodity, sort
 by any column, with the rows banded and depleted sites struck through, in one
-of five HUD colour schemes or your own. Start the sheet from it instead of from
+of five HUD color schemes or your own. Start the sheet from it instead of from
 a blank one and the receiver writes into it unchanged. It is optional — the
 sharing above works the same either way. The code the loader installs also
-applies its colours and adds click-to-sort; setup is in
+applies its colors and adds click-to-sort; setup is in
 [`sheets/README.md`](../sheets/README.md#the-dashboard).
 
 ### Test data
@@ -205,4 +244,5 @@ confirmation. All but the last three are on the **Survey** tab in Options.
 
 `<data>/data/mining.db` — shared across commanders, because a deposit is in the
 same place whoever finds it. On Linux that is
-`~/.local/share/EDLD/data/mining.db`.
+`~/.local/share/EDLD/data/mining.db`. Ring hotspots are beside it, in
+`ring_hotspots.db`.

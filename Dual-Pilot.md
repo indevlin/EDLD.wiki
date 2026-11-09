@@ -3,7 +3,7 @@
 This guide covers running two Elite Dangerous accounts simultaneously on a single Linux machine, with independent journal directories, and separate EDLD profiles — one per pilot.
 
 This guide assumes you already have Elite Dangerous running via Steam and Proton with Minimal ED Launcher. If you are not there yet, start with
-[LINUX_SETUP.md](LINUX_SETUP.md).
+[LINUX_SETUP.md](Linux-Setup).
 
 ---
 
@@ -152,7 +152,7 @@ The launch scripts already pass `-p EDP1` and `-p EDP2` respectively, so each
 EDLD instance loads the correct profile automatically.
 
 Each commander also gets its own data folder, so session figures, career,
-fittings and the [dossier](../DOSSIER.md) never mix. Two settings need to differ
+fittings and the [dossier](Dossier) never mix. Two settings need to differ
 when both pilots use them at once:
 
 - **Server mode** — give each profile its own `Server.Port`, for example
@@ -164,7 +164,7 @@ when both pilots use them at once:
 
 ## Step 6 — Session cleanup
 
-The `edquit` script from [LINUX_SETUP.md](LINUX_SETUP.md) terminates all
+The `edquit` script from [LINUX_SETUP.md](Linux-Setup) terminates all
 instances of each named process — both pilots' game instances, both EDLD instances in a single command:
 
 ```bash

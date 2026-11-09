@@ -7,7 +7,7 @@ and shipping the license texts.
 ## EDLD itself — MIT
 
 Everything in this repository written for EDLD is under the
-[MIT license](../LICENSE). Use it, fork it, sell it, embed it in something
+[MIT license](https://github.com/indevlin/EDLD/blob/main/LICENSE). Use it, fork it, sell it, embed it in something
 proprietary. Keep the copyright notice.
 
 ## Dependencies
@@ -85,7 +85,7 @@ This is where a Python application is in an unusually comfortable position.
 - PySide6 is a standard package anyone can install, patch, or build from source,
 
 anyone receiving a binary can rebuild an equivalent one against their own Qt.
-[BUILDING.md](BUILDING.md) gives the commands. That satisfies 4(d)(1).
+[BUILDING.md](Building) gives the commands. That satisfies 4(d)(1).
 
 **4(e) — Installation Information.**
 Not applicable. This clause applies to User Products with installed firmware,

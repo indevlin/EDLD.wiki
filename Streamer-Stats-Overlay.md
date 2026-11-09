@@ -113,7 +113,7 @@ measurement for the side windows.
 startup, so they work without being installed system-wide.
 
 `ColourTheme` offers every EDLD palette plus **Elite Dangerous**, which matches
-the cockpit HUD's orange; your own [custom dashboard themes](THEMING.md#custom-themes);
+the cockpit HUD's orange; your own [custom dashboard themes](Theming#custom-themes);
 **Follow dashboard**, which draws with whatever theme the dashboard uses, custom
 ones included; and **Custom**, which uses the three color fields verbatim.
 Picking a theme changes what is drawn but not what is stored, so switching back

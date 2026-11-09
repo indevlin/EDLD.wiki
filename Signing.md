@@ -17,7 +17,7 @@ one detached signature over that manifest.
 | `EDLD-<version>-linux-x86_64.tar.gz` | Linux binary |
 | `EDLD-<version>-windows-x86_64.zip` | Windows binary |
 | `EDLD-<version>-macos-arm64.zip` | macOS binary |
-| `EDLD-<version>-server-linux-x86_64.tar.gz` | EDLD-server, Linux ([SERVER.md](SERVER.md)) |
+| `EDLD-<version>-server-linux-x86_64.tar.gz` | EDLD-server, Linux ([SERVER.md](Server)) |
 | `EDLD-<version>-server-windows-x86_64.zip` | EDLD-server, Windows |
 | `EDLD-<version>.sha256` | SHA-256 of all five, one per line |
 | `EDLD-<version>.sha256.sig` | SSH signature over that manifest |

@@ -153,7 +153,7 @@ position and never recomputed. That is what the shared sheet matches on.
 Publishing needs a Google Sheet with a small Apps Script bound to it. No Google
 Cloud project, no OAuth, no client library: a URL and a token, which is also all
 a squadron leader has to hand out. Setup is in
-[`sheets/README.md`](../sheets/README.md). The sheet's owner pastes one file,
+[`sheets/README.md`](Survey-Sheet). The sheet's owner pastes one file,
 `sheets/Loader.gs`, once; after that the sheet installs and upgrades its own
 code and layout from its **ED Dashboard → Upgrade…** menu, keeping its data,
 URL and token. The sheet has a **Surface Sites** tab (called Deposits before
@@ -202,7 +202,7 @@ of five HUD color schemes or your own. Start the sheet from it instead of from
 a blank one and the receiver writes into it unchanged. It is optional — the
 sharing above works the same either way. The code the loader installs also
 applies its colors and adds click-to-sort; setup is in
-[`sheets/README.md`](../sheets/README.md#the-dashboard).
+[`sheets/README.md`](Survey-Sheet#the-dashboard).
 
 ### Test data
 

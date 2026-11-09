@@ -118,7 +118,7 @@ Values right-align and the `|` delimiter is column-aligned across all rows. Each
 The summary fires on the first qualifying quarter-hour tick after EDLD starts, then repeats on every subsequent :00/:15/:30/:45 boundary.
 
 Whether each part of it is printed, sent to Discord, or sent with a ping is set
-by the `Periodic*` keys under [`[LogLevels]`](CONFIGURATION.md#loglevels):
+by the `Periodic*` keys under [`[LogLevels]`](Configuration#loglevels):
 `PeriodicKills`, `PeriodicFaction`, `PeriodicCredits` and `PeriodicMerits`.
 
 <div align="center">

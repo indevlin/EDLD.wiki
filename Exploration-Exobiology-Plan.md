@@ -6,8 +6,8 @@
 > windows and were later merged into one, with a body's biology nested under
 > its exploration row. The default layout tables below describe the
 > arrangement at the time and have been superseded by
-> [CONFIGURATION.md](CONFIGURATION.md#window-layout). The `core/explo_*` module
-> split described in [ROADMAP.md](ROADMAP.md) is still outstanding.
+> [CONFIGURATION.md](Configuration#window-layout). The `core/explo_*` module
+> split described in [ROADMAP.md](Roadmap) is still outstanding.
 
 **Scope:** Two new dashboard windows (Exploration, Exobiology), a shared body
 data layer fed from the commander's full journal history, and a layout system
@@ -35,7 +35,7 @@ These hold for every line of code and documentation produced under this plan.
    *Pioneer* exploration rank) and the game publisher / journal spec are not
    attribution and are retained.
 4. **No overlay.** *(Superseded — see
-   [Streamer Stats Overlay](STREAMER_STATS_OVERLAY.md). The reasoning below
+   [Streamer Stats Overlay](Streamer-Stats-Overlay). The reasoning below
    stands for the exploration and exobiology windows, which still put every
    datum in a box rather than relying on an overlay to carry it. The overlay
    was added later for a different purpose: the subset worth putting on camera,

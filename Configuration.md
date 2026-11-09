@@ -64,16 +64,16 @@
 
 | Key | Default | Hot | Description |
 |-----|---------|:---:|-------------|
-| `Interface` | `"edcars"` | ❌ | What EDLD opens when started without an interface flag: `edcars` (the desktop window as a console, default — see [EDCARS.md](EDCARS.md)), `gui` (the desktop window, every window at once), `textual` (terminal dashboard), `terminal` (plain scrolling output) or `headless`. Set by Options → Appearance → Interface, and by starting an interface by name — its flag, `--mode`, or its launcher shortcut — so a plain launch opens whichever was chosen last. `--headless` is never recorded: a service would otherwise leave the next desktop launch with no window. `-s` names no interface, so on its own it opens this one and records nothing. Edited where it is read from: the active profile's `UI.Interface` if the profile sets one, otherwise `[UI]`. Headless can only be set by hand. Replaces the older `Mode` and `Style` keys, which are converted on first start: `Mode = "textual"`, the old default, becomes EDCARS; `gui` keeps the layout `Style` gave it; `terminal` and `headless` are kept |
+| `Interface` | `"edcars"` | ❌ | What EDLD opens when started without an interface flag: `edcars` (the desktop window as a console, default — see [EDCARS.md](Edcars)), `gui` (the desktop window, every window at once), `textual` (terminal dashboard), `terminal` (plain scrolling output) or `headless`. Set by Options → Appearance → Interface, and by starting an interface by name — its flag, `--mode`, or its launcher shortcut — so a plain launch opens whichever was chosen last. `--headless` is never recorded: a service would otherwise leave the next desktop launch with no window. `-s` names no interface, so on its own it opens this one and records nothing. Edited where it is read from: the active profile's `UI.Interface` if the profile sets one, otherwise `[UI]`. Headless can only be set by hand. Replaces the older `Mode` and `Style` keys, which are converted on first start: `Mode = "textual"`, the old default, becomes EDCARS; `gui` keeps the layout `Style` gave it; `terminal` and `headless` are kept |
 | `Theme` | `"default"` | ❌ | Theme name (`elite-orange`, `default`, `default-dark`, `default-green`, `default-blue`, `default-purple`, `default-red`, `default-yellow`, `default-light`, `order`, `rebel`, `rogue`, or a custom theme) — changing this in Options triggers an automatic restart |
 | `EdcarsAlerts` | `"pulse"` | ✅ | EDCARS only, on a new urgent alert: `pulse` the Alerts pill, or `switch` to the Alerts section as well. Sent to EDAM, which does the same |
 | `Console` | `"edcars"` | ❌ | EDCARS only: the console it is drawn as — `edcars`, `order` (an Imperial fleet console), `rebel` (a Rebel ops board) or `rogue` (an independent freighter's cockpit). The layout is the same in all four; the band, the pills, the frames and the faces differ. Each of the last three has a theme of its own name. Set by Options → Appearance; used from the next start. Sent to EDAM in the header's `console` |
-| `HelmPanel` | `true` | ✅ | The Dashboard layouts, desktop and terminal: show the Helm panel along the foot while `[Automation] Enabled` is on ([AUTOMATION.md](AUTOMATION.md#the-helm-panel)). EDCARS always has it, as a section |
+| `HelmPanel` | `true` | ✅ | The Dashboard layouts, desktop and terminal: show the Helm panel along the foot while `[Automation] Enabled` is on ([AUTOMATION.md](Automation#the-helm-panel)). EDCARS always has it, as a section |
 
 All the interfaces render the same windows from the same components and share
 one config, one set of per-commander data, and one window layout, so you can
 switch between them freely. `edcars` and `gui` require PySide6; see
-[INSTALL.md](../INSTALL.md).
+[INSTALL.md](Installation).
 
 ### Window layout
 
@@ -221,7 +221,7 @@ python edld.py [-p PROFILE] [-t] [-d]
 | `--term`, `--text` | Plain scrolling event output (`--terminal`, its old name, still works) |
 | `--headless` | No interface and no terminal output, for running as a service; diagnostics go to the log file |
 | `--mode MODE` | The same by id: `edcars`, `gui`, `textual`, `terminal` or `headless` |
-| `-s`, `--server` | Also serve paired EDAM devices, for this run — see [SERVER.md](SERVER.md). `[Server] Enabled` (Options → Server) does it for every run, whichever interface opens |
+| `-s`, `--server` | Also serve paired EDAM devices, for this run — see [SERVER.md](Server). `[Server] Enabled` (Options → Server) does it for every run, whichever interface opens |
 | `--shortcuts` | Add, or refresh, a launcher shortcut for each interface — Windows Start menu or Linux application menu — then exit |
 | `--remove-shortcuts` | Remove them, then exit. On Windows this also stops the binary adding them again until `--shortcuts` is run |
 | `--pair` | Show a one-time pairing code and QR code for a device, then exit |
@@ -754,12 +754,12 @@ comment.
 > ⚠️ **Solo mode only.** Session management terminates the Elite Dangerous game process when a trigger fires. It is **hard-gated to Solo play** — it will never act in Open or Private Group, because force-quitting in multiplayer is combat-logging under Frontier's rules. The gate is enforced at the point of termination, so even a manual activation is refused outside Solo.
 
 Disabled by default and entirely opt-in. Every key is hot: a change applies
-within a second of saving, with no restart. When enabled, EDLD watches the configured triggers and quits the game — locally via process termination, or on a remote host via SSH — when one is met. See the [Session Management guide](guides/SESSION_MANAGEMENT.md) for usage, the Ctrl+K runtime toggle, and the armed/idle indicator.
+within a second of saving, with no restart. When enabled, EDLD watches the configured triggers and quits the game — locally via process termination, or on a remote host via SSH — when one is met. See the [Session Management guide](Session-Management) for usage, the Ctrl+K runtime toggle, and the armed/idle indicator.
 
 | Key | Default | Description |
 |-----|---------|-------------|
 | `Enabled` | `false` | Master enable. With this off, every trigger is inert |
-| `QuitOnSLFDead` | `false` | Quit when your ship-launched fighter is destroyed in a fight — not when it is left out of range or behind by a jump (see [Session Management](guides/SESSION_MANAGEMENT.md#triggers)) |
+| `QuitOnSLFDead` | `false` | Quit when your ship-launched fighter is destroyed in a fight — not when it is left out of range or behind by a jump (see [Session Management](Session-Management#triggers)) |
 | `QuitOnLowFuel` | `false` | Quit when main-tank fuel drops to or below the percentage threshold |
 | `QuitOnLowFuelPercent` | `20` | Fuel percentage at or below which the fuel trigger fires |
 | `QuitOnLowFuelMinutes` | `0` | If non-zero, also require estimated burn-time remaining to be at or below this many minutes before the fuel trigger fires (more conservative). `0` disables the time condition |
@@ -790,8 +790,8 @@ Three sections are covered in full beside the feature they configure:
 
 | Section | Where |
 |---|---|
-| `[SurfaceSurvey]` | [SURFACE_SURVEY.md — Settings](SURFACE_SURVEY.md#settings) |
-| `[Overlay]` and `[OverlayPanels]` | [STREAMER_STATS_OVERLAY.md — Settings](STREAMER_STATS_OVERLAY.md#settings) |
+| `[SurfaceSurvey]` | [SURFACE_SURVEY.md — Settings](Surface-Survey#settings) |
+| `[Overlay]` and `[OverlayPanels]` | [STREAMER_STATS_OVERLAY.md — Settings](Streamer-Stats-Overlay#settings) |
 
 ---
 
@@ -887,7 +887,7 @@ sends EDSM the ones it lacks, through the EDSM uploads (which must be on).
 
 ## Automation — `[Automation]`
 
-Off until you turn it on. See [AUTOMATION.md](AUTOMATION.md).
+Off until you turn it on. See [AUTOMATION.md](Automation).
 
 | Key | Default | Description |
 |-----|---------|-------------|
@@ -919,12 +919,12 @@ Off until you turn it on. See [AUTOMATION.md](AUTOMATION.md).
 | `IncludeCurrentLocation` | `false` | Include where the commander, the current ship and the fleet carrier are now, and the carrier's jump history. Stored ships are always listed where they are kept |
 | `IncludeBalance` | `false` | Include the credit balance, total wealth, and the carrier's bank |
 
-Changes take effect without a restart. See [DOSSIER.md](DOSSIER.md).
+Changes take effect without a restart. See [DOSSIER.md](Dossier).
 
 ## Server mode — `[Server]`
 
 Full reference, pairing, networking and the protocol:
-[SERVER.md](SERVER.md).
+[SERVER.md](Server).
 
 Serves this EDLD's dashboards to paired EDAM devices over TLS. Off unless
 `Enabled = true` or `-s` is passed.

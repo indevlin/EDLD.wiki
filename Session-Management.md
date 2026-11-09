@@ -20,7 +20,7 @@ The gate is enforced at the moment of termination, not just where triggers are e
 
 There are two ways to turn it on.
 
-**Config file.** Add a `[SessionMgmt]` section with the master switch and the triggers you want. See the [Configuration reference](../CONFIGURATION.md#session-management--sessionmgmt) for the full key list.
+**Config file.** Add a `[SessionMgmt]` section with the master switch and the triggers you want. See the [Configuration reference](Configuration#session-management--sessionmgmt) for the full key list.
 
 ```toml
 [SessionMgmt]
@@ -33,13 +33,13 @@ QuitOnSLFDead        = true
 **Options.** Open Options and select the **Session Mgmt** tab, in either the terminal dashboard or the desktop window. Set the master enable and triggers there, then **Apply & Save** — the same staged save used by every other preference. Changes are written to your active profile (or globally if no profile is loaded) and take effect live.
 
 <div align="center">
-<img src="../../images/options/gui-session-mgmt.png" alt="Options → Session Mgmt, desktop window" width="640"/>
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-session-mgmt.png" alt="Options → Session Mgmt, desktop window" width="640"/>
 <br><em>Options → Session Mgmt, desktop window</em>
 </div>
 
 <details>
 <summary>The same in the terminal dashboard</summary>
-<p align="center"><img src="../../images/options/tui-session-mgmt.png" alt="Options → Session Mgmt, terminal dashboard" width="760"/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-session-mgmt.png" alt="Options → Session Mgmt, terminal dashboard" width="760"/></p>
 </details>
 
 The master switch (`Enabled`) is the gate for everything: with it off, no trigger fires regardless of the other settings.
@@ -81,7 +81,7 @@ Every activation, automatic or manual, emits a Discord notification (if Discord 
 
 ## Remote termination
 
-For a split setup — a monitor instance watching journals from another machine (see [Remote Access](REMOTE_ACCESS.md)) — session management can terminate the game over SSH instead of locally:
+For a split setup — a monitor instance watching journals from another machine (see [Remote Access](Remote-Access)) — session management can terminate the game over SSH instead of locally:
 
 ```toml
 [REMOTE.SessionMgmt]

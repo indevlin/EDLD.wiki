@@ -7,7 +7,7 @@
 >
 > For a phone or tablet rather than a second computer, use server mode and the
 > EDAM app instead — nothing to mount, and it works away from home. See
-> [SERVER.md](../SERVER.md).
+> [SERVER.md](Server).
 
 This guide explains how to run EDLD's dashboard on a secondary machine
 (e.g. a laptop) while the game runs on your main machine. The game machine handles

@@ -5,7 +5,7 @@
 EDAM is on [Google Play](https://play.google.com/store/apps/details?id=com.indevlin.edam).
 
 EDLD can serve what it knows to your phone or tablet, and the EDAM app draws
-it. In landscape and on a tablet, EDAM draws [EDCARS](EDCARS.md) as the desktop
+it. In landscape and on a tablet, EDAM draws [EDCARS](Edcars) as the desktop
 window does: the same header, the same sections on the same rail, and in each
 the same windows with the same tabs, tables and colors, sent from the one
 model the desktop window and the terminal dashboard draw. The Navigation
@@ -242,7 +242,7 @@ the log at all during an attempt means the connection never arrived.
   **Allow EDLD to press keys** and **Allow paired devices to press keys** are
   on under Options → Automation. Even then a device can press only the
   controls EDLD lists — landing gear, lights, pips and the like, never typing
-  — and only while the game has the focus. See [AUTOMATION.md](AUTOMATION.md).
+  — and only while the game has the focus. See [AUTOMATION.md](Automation).
 - EDLD never looks for devices, never scans your network and never contacts
   `ExternalHost`: it answers devices that come to it. Its own LAN address is
   found by asking the operating system which interface it would use, which
@@ -413,12 +413,12 @@ themes are also compiled into the app; `scripts/export_edam_themes.py`
 regenerates that list from `core/palette.py`.
 
 `style` is the style EDLD's desktop window uses, for a device set to follow
-it, and `edcars` is what a device needs to draw [EDCARS](EDCARS.md) the way the
+it, and `edcars` is what a device needs to draw [EDCARS](Edcars) the way the
 desktop window does — sent whatever EDLD's own style, because a device can
 choose EDCARS by itself:
 
 `console` is the console EDCARS is dressed as (Options → Appearance →
-*EDCARS: console*; see [EDCARS.md](EDCARS.md#consoles)): `edcars`, `order`,
+*EDCARS: console*; see [EDCARS.md](Edcars#consoles)): `edcars`, `order`,
 `rebel` or `rogue`. It is a field of its own rather than part of
 `style`, which stays `edcars` for all four, so a device that knows only
 EDCARS goes on drawing EDCARS. `consoles` names all four, in Options' order,

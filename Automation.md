@@ -177,7 +177,7 @@ Where it is:
   drawer — with **Allow paired devices to press keys** on as well. A device
   is sent only the controls bound to a key or a mouse button, and can press
   only those; it cannot type, hold or press anything else. With none, its
-  Helm section says why. See [SERVER.md](SERVER.md) for the protocol.
+  Helm section says why. See [SERVER.md](Server) for the protocol.
 
 On EDLD's own panel every control is shown; one that cannot be pressed —
 automation off, or bound only to a controller — is grayed, and its tooltip

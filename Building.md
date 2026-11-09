@@ -25,7 +25,7 @@ per-commander data, so you can switch freely between them.
   explanatory message.
 - **Textual** is needed only for `--dasht`. Without it `--term` still works.
 - **cryptography** and **segno** are needed only for server mode (`-s`, the
-  EDAM mobile app; see [SERVER.md](SERVER.md)). Without cryptography the
+  EDAM mobile app; see [SERVER.md](Server)). Without cryptography the
   server says so and EDLD carries on without it; without segno `--pair` prints
   the code as text instead of a QR code.
 - **psutil** is needed only for session management. Install it from your distro
@@ -58,7 +58,7 @@ scripts/build_local.sh --server        # EDLD-server: no dashboards
 `--server` builds **EDLD-server**, the same program without either dashboard —
 no Qt, no Textual, about a fifth of the size — named `EDLD-<version>-server-…`.
 By hand it is `EDLD_VARIANT=server pyinstaller packaging/edld.spec`. See
-[SERVER.md](SERVER.md#starting-it).
+[SERVER.md](Server#starting-it).
 
 Artefacts land in `out/`, named exactly as the release ones are. On Windows run
 it from Git Bash or MSYS2. PyInstaller does not cross-compile, so this builds
@@ -99,7 +99,7 @@ Add `xvfb` if you want to run the GUI headlessly.
 ### Relinking against your own Qt
 
 This is the LGPLv3 4(d)(1) route, and it is deliberately easy — see
-[LICENSING.md](LICENSING.md).
+[LICENSING.md](Licensing).
 
 ```sh
 pip install --force-reinstall /path/to/your/PySide6-wheel
@@ -167,7 +167,7 @@ git push origin main --tags
 ```
 
 The authoritative repository is `git.indevlin.com`, mirrored to GitHub, where
-the workflow runs; see [SIGNING.md](SIGNING.md#release-flow).
+the workflow runs; see [SIGNING.md](Signing#release-flow).
 
 The `Release` workflow checks the tag matches the version file, verifies the
 checkout contains everything the build needs and that the sheet bundle was
@@ -184,4 +184,4 @@ artefacts are named from the version file and attached to the run.
 Survey sheets are not released this way at all. They follow a branch — `main`
 by default — so merging to `main` releases sheet code, and a test sheet can
 follow `dev` to try it first. See [Trying sheet code before it is
-released](../sheets/README.md#trying-sheet-code-before-it-is-released).
+released](Survey-Sheet#trying-sheet-code-before-it-is-released).

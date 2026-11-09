@@ -103,7 +103,7 @@ The Helm section is the Helm panel at its largest: the groups side by side as
 many as fit, evened out over the rows, and the buttons growing to fill the
 section. A button that cannot be pressed — automation off, or the control
 bound to nothing EDLD can press — is grayed, and its tooltip says why. See
-[AUTOMATION.md](AUTOMATION.md#the-helm-panel).
+[AUTOMATION.md](Automation#the-helm-panel).
 
 <details>
 <summary>The other sections</summary>
@@ -186,7 +186,7 @@ A console's panels are its own paint: ORDER's steel, REBEL's cream and
 ROGUE's plate, tape and rust stay as they are whatever the theme. The
 lights, the screens and the text are the theme's, so any theme — custom ones
 included — can be worn by any console, and each of the three has a theme of
-its own name made to match it (see [THEMING.md](THEMING.md#built-in-themes)).
+its own name made to match it (see [THEMING.md](Theming#built-in-themes)).
 The section's pill lights its lamp, throws its toggle on ROGUE, and an
 urgent alert turns the Alerts lamp red.
 
@@ -201,11 +201,11 @@ The three names are homages, not borrowings: no insignia, no alien
 lettering, no names from anywhere but Elite. The faces are free: Rajdhani,
 Saira Condensed and VT323 under the SIL Open Font License, Permanent Marker
 under the Apache License 2.0, each shipped in `fonts/` with its license (see
-[THIRD-PARTY-NOTICES.md](../THIRD-PARTY-NOTICES.md)).
+[THIRD-PARTY-NOTICES.md](https://github.com/indevlin/EDLD/blob/main/THIRD-PARTY-NOTICES.md)).
 
 EDAM draws all four. Its **Settings → Console** follows EDLD by default —
 the header says which console EDLD wears and names all four (`console`, see
-[SERVER.md](SERVER.md#header)) — or keeps one of its own. In landscape and on
+[SERVER.md](Server#header)) — or keeps one of its own. In landscape and on
 tablets each is drawn as the desktop draws it; in portrait the layout is
 EDCARS's portrait one, in the console's paint and faces.
 
@@ -215,7 +215,7 @@ EDCARS's portrait one, in the console's paint and faces.
 
 EDCARS draws from the theme like everything else: the band, rail and frames are
 the theme's accent, and the pills mix it toward the background. Custom themes
-work with nothing extra to set. See [THEMING.md](THEMING.md).
+work with nothing extra to set. See [THEMING.md](Theming).
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/edcars-light.png" alt="EDCARS, light theme" width="440"/>
@@ -264,7 +264,7 @@ for, whatever the phone's font size; the sections follow it.
 
 The sections, their order, which pages each holds, the name, and the
 `EdcarsAlerts` setting all arrive with every snapshot (see
-[SERVER.md](SERVER.md#header)), so EDAM and the desktop window cannot
+[SERVER.md](Server#header)), so EDAM and the desktop window cannot
 disagree; so does every window, sent from the one model the desktop window
 draws (`core/windows`), and a test fails if an EDCARS tab on the desktop has no
 counterpart on a device. A page a newer EDLD sends that no section claims gets a section of

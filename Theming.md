@@ -10,11 +10,11 @@ which the terminal dashboard turns into Textual CSS and the desktop window
 turns into a Qt stylesheet, so a theme is defined once and appears in both.
 Custom themes work the same way in each.
 
-The same palette also colors the [commander dossier](DOSSIER.md) — its web
+The same palette also colors the [commander dossier](Dossier) — its web
 page is regenerated when you change theme — and, if you choose **Follow
-dashboard** for it, the [streamer overlay](STREAMER_STATS_OVERLAY.md).
+dashboard** for it, the [streamer overlay](Streamer-Stats-Overlay).
 
-[EDCARS](EDCARS.md), the desktop window's console style, draws from the same
+[EDCARS](Edcars), the desktop window's console style, draws from the same
 palette: its header band, rail and frames are the theme's accent, and its
 pills mix the accent toward the background. A custom theme reaches it with
 nothing extra to set.
@@ -60,9 +60,9 @@ terminal dashboard or the terminal text.
 | `default-red` | Red `#cc3333` |
 | `default-yellow` | Yellow `#d4a017` |
 | `default-light` | Light background variant |
-| `order` | Red `#e03a2f` on black glass, white readouts — made for the [ORDER](EDCARS.md#consoles) console |
-| `rebel` | Orange `#e8762c`, cream text on green-tinted screens in a navy room — made for [REBEL](EDCARS.md#consoles) |
-| `rogue` | Amber CRT phosphor `#ffb347` on slate — made for [ROGUE](EDCARS.md#consoles) |
+| `order` | Red `#e03a2f` on black glass, white readouts — made for the [ORDER](Edcars#consoles) console |
+| `rebel` | Orange `#e8762c`, cream text on green-tinted screens in a navy room — made for [REBEL](Edcars#consoles) |
+| `rogue` | Amber CRT phosphor `#ffb347` on slate — made for [ROGUE](Edcars#consoles) |
 
 The last three are made for EDCARS's consoles of the same names, and work
 anywhere: the Dashboard window and the terminal dashboard wear them too.
@@ -96,7 +96,7 @@ variables.  To create one:
    | macOS | `~/Library/Application Support/EDLD/themes/custom/` |
 
    With a packaged binary there is no `themes/` folder to copy from: take
-   [`themes/custom-template.css`](../themes/custom-template.css) from the
+   [`themes/custom-template.css`](https://github.com/indevlin/EDLD/blob/main/themes/custom-template.css) from the
    repository instead.
 
 2. Edit the color values in the `:root { }` block of `my-theme.css`. Both
@@ -138,4 +138,4 @@ carries the theme's name and its colors, so a custom theme reaches the phone
 as the colors EDLD resolved and needs nothing installed there. The built-in
 themes are also compiled into the app; after changing `core/palette.py`,
 regenerate that list with `scripts/export_edam_themes.py` (see
-[SERVER.md](SERVER.md)).
+[SERVER.md](Server)).

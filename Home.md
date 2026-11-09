@@ -11,7 +11,7 @@
 [![GitHub release](https://img.shields.io/github/v/release/indevlin/EDLD?style=flat-square)](https://github.com/indevlin/EDLD/releases)
 [![GitHub stars](https://img.shields.io/github/stars/indevlin/EDLD?style=flat-square)](https://github.com/indevlin/EDLD/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/indevlin/EDLD?style=flat-square)](https://github.com/indevlin/EDLD/network/members)
-[![License](https://img.shields.io/github/license/indevlin/EDLD?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/github/license/indevlin/EDLD?style=flat-square)](https://github.com/indevlin/EDLD/blob/main/LICENSE)
 [![EDAM on Google Play](https://img.shields.io/badge/EDAM-Google%20Play-green?style=flat-square)](https://play.google.com/store/apps/details?id=com.indevlin.edam)
 [![Discord](https://img.shields.io/badge/Discord-Indevlin-5865F2?style=flat-square)](https://discord.indevlin.com)
 
@@ -84,7 +84,7 @@ All game state flows through a unified `DataProvider` — CAPI when authenticate
 | 🔌 **Components and Profiles** | Every feature is a self-contained component in `components/`, with its data kept per commander. Named config profiles override any setting for one commander or one machine, selected with `-p` or automatically by commander name |
 | 🔍 **Search Modals** | Searchable pickers for home location and Spansh target market, in both interfaces |
 | ⛏️ **Surface Mining Survey** | Planetary deposits recorded automatically as you work them — position joined from `Status.json`, because the game emits no event that carries one. Bodies surveyed from their DSS signal count, deposits confirmed by driving onto them, depletion kept as a dated history rather than a deletion or an amount. Ctrl+D adds or edits the deposit underfoot, resolved by proximity, with free-text notes for the next commander |
-| 🛰️ **Shared Survey Sheet** | Publish deposits and ring hotspots to a Google Sheet and read back what other commanders found, so the compass points at sites you have never seen. Server-side deduplication on a stable deposit id, local observation always wins over the sheet, and a bad row is retired by flagging rather than deleting. Needs no Google Cloud project — one pasted script, a URL and a token — and the sheet upgrades itself in place from its own menu. An optional [dashboard template](sheets/README.md#the-dashboard) gives the sheet a filterable, sortable, HUD-themed view for those reading it rather than running EDLD (experimental) |
+| 🛰️ **Shared Survey Sheet** | Publish deposits and ring hotspots to a Google Sheet and read back what other commanders found, so the compass points at sites you have never seen. Server-side deduplication on a stable deposit id, local observation always wins over the sheet, and a bad row is retired by flagging rather than deleting. Needs no Google Cloud project — one pasted script, a URL and a token — and the sheet upgrades itself in place from its own menu. An optional [dashboard template](Survey-Sheet#the-dashboard) gives the sheet a filterable, sortable, HUD-themed view for those reading it rather than running EDLD (experimental) |
 | 🎥 **Streamer Stats Overlay** | The subset of the dashboard worth putting on camera, drawn over the game itself. Three zones across the top plus docked columns down each side, panels contributed by the components that own the data, each choosing career figures, session figures, or career with the session in parentheses. Visibility tweaks — outlined text, backing panels, solid text, a contrast floor and emphasized values — keep it readable over any scene, in any theme. It can step aside in combat, while docked or on foot. Linux/X11, and Windows (experimental) ([guide](Streamer-Stats-Overlay)) |
 | 📱 **Server Mode for EDAM** | `edld -s`, or **Options → Server**, serves the dashboard to the EDAM Android app, which draws EDCARS as the desktop does in landscape: every tab of every window, from the one model the desktop draws, with its tables, colors and buttons — Follow, Copy Next, Set Target, Set Home — and the Navigation window's plot and survey forms, run by EDLD. Pairing by QR code, TLS 1.3 with pinned keys on both sides, optional NAT-PMP/UPnP and DuckDNS, a `--headless` mode for running as a service, and a smaller EDLD-server download with no dashboards ([guide](Server)) |
 | 🔔 **Update Notifier** | Background check for new tagged releases on GitHub; notice surfaced in the terminal, the TUI, and the desktop window |
@@ -261,7 +261,7 @@ UserID = 123456789012345678
 
 | Document | Contents |
 |----------|----------|
-| [CHANGELOG.md](CHANGELOG.md) | Version history |
+| [CHANGELOG.md](Release-Notes) | Version history |
 | [INSTALL.md](Installation) | Full installation instructions |
 | [Configuration](Configuration) | All config keys, notification levels, CLI flags, profiles, data integrations (EDDN, EDSM, EDAstro, Inara, Raven Colonial), what counts as a session, and how cargo, markets and income are counted |
 | [Privacy Policy](Privacy) | Every outside service EDLD can talk to, what it sends, and when — and what never leaves your machine |
@@ -269,7 +269,7 @@ UserID = 123456789012345678
 | [Theming](Theming) | Built-in themes, custom theme creation |
 | [EDCARS](Edcars) | The console style for the desktop window and EDAM: sections, header, alerts, settings |
 | [Surface Mining Survey](Surface-Survey) | Recording planetary deposits and ring hotspots, the Mining window, the add/edit forms, and sharing a survey with a squadron |
-| [Survey Sheet Setup](sheets/README.md) | The Apps Script receiver, sharing access with a squadron, and the dashboard template |
+| [Survey Sheet Setup](Survey-Sheet) | The Apps Script receiver, sharing access with a squadron, and the dashboard template |
 | [Commander Dossier](Dossier) | The documents EDLD writes about a commander: where they are, what they show, what is left out |
 | [Streamer Stats Overlay](Streamer-Stats-Overlay) | The in-game overlay: panels, placement, appearance, and diagnostics |
 | [Automation](Automation) | Auto honk, the next route stop after a supercharge, the Helm panel, and setting up key presses |
@@ -303,7 +303,7 @@ EDAM, the Android companion, is on [Google Play](https://play.google.com/store/a
 
 ## License
 
-EDLD is released under the [MIT License](LICENSE) — use it, fork it, sell it,
+EDLD is released under the [MIT License](https://github.com/indevlin/EDLD/blob/main/LICENSE) — use it, fork it, sell it,
 embed it in something proprietary. Keep the copyright notice.
 
 Its dependencies carry their own terms. The one that constrains redistribution
@@ -313,10 +313,10 @@ their own Qt. Both obligations are already met by the official builds.
 
 | | |
 |--|--|
-| [LICENSE](LICENSE) | The MIT license covering EDLD itself |
+| [LICENSE](https://github.com/indevlin/EDLD/blob/main/LICENSE) | The MIT license covering EDLD itself |
 | [docs/LICENSING.md](Licensing) | How each LGPLv3 condition is met, and what to do if you fork and distribute binaries |
-| [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) | Every dependency, its license, and whether it is bundled |
-| [licenses/](licenses/) | Full GPL and LGPL texts, shipped inside every binary and release archive |
+| [THIRD-PARTY-NOTICES.md](https://github.com/indevlin/EDLD/blob/main/THIRD-PARTY-NOTICES.md) | Every dependency, its license, and whether it is bundled |
+| [licenses/](https://github.com/indevlin/EDLD/tree/main/licenses) | Full GPL and LGPL texts, shipped inside every binary and release archive |
 
 The terminal interfaces depend only on permissively licensed packages; a build
 carrying just `--dasht` and `--term` has no LGPL obligations at all.
@@ -344,7 +344,7 @@ not affiliated with EDLD. Every upload is off until you turn it on;
 [docs/PRIVACY.md](Privacy) lists what goes where.
 
 EDLD is provided as is, without warranty of any kind, as the
-[MIT License](LICENSE) says.
+[MIT License](https://github.com/indevlin/EDLD/blob/main/LICENSE) says.
 
 ---
 

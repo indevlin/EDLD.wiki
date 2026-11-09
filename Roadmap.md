@@ -18,7 +18,7 @@ where the law asks for one, and a one-time purchase that removes the ads.
 every ring the Detailed Surface Scanner has mapped, and Surface Sites, each a
 filterable table edited in place, in a window of its own and a section of
 EDCARS and EDAM. Hotspots are shared on the survey sheet, whose layout v4
-renames Deposits to Surface Sites. See [SURFACE_SURVEY.md](SURFACE_SURVEY.md).
+renames Deposits to Surface Sites. See [SURFACE_SURVEY.md](Surface-Survey).
 
 **Every mission on the board** (20261108) — the Missions tab shows each kind of
 mission in a table of its own, rebuilt from the journals at every login, with
@@ -32,13 +32,13 @@ loadout change.
 **Fast start-up** (20261105) — the journal index, the career scan's
 checkpoint, the window opening before the history is read, and the last
 session shown while the journals load: an everyday start in about two seconds
-instead of nine, no longer growing with the history ([Start-up](STARTUP.md)).
+instead of nine, no longer growing with the history ([Start-up](Startup)).
 
 **EDCARS consoles** (20261105) — EDCARS drawn as ORDER, an Imperial fleet
 console; REBEL, a Rebel ops board; or ROGUE, an independent freighter's
 cockpit, beside its own dress, each with a theme of the same name, on the
 desktop and on EDAM. Options and every dialog opened from EDCARS wear the
-console too. See [EDCARS.md](EDCARS.md#consoles).
+console too. See [EDCARS.md](Edcars#consoles).
 
 **Options in a column** (20261105) — every page of Options in one column down
 the left, in the desktop window and the terminal, the components' pages in
@@ -51,16 +51,16 @@ window the desktop and the terminal dashboard draw, with the Navigation forms
 and the buttons under each window run by EDLD. Pairing by QR code, TLS 1.3
 with keys pinned on both sides, NAT-PMP/UPnP and DuckDNS for reaching home,
 `--headless` and an EDLD-server download for running it as a service. See
-[SERVER.md](SERVER.md).
+[SERVER.md](Server).
 
 **EDCARS** (20261102) — the desktop window drawn as a console, and the default
 interface: a header band, a rail of seven sections, one to three windows
-framed in each. See [EDCARS.md](EDCARS.md).
+framed in each. See [EDCARS.md](Edcars).
 
 **The Helm panel** (20261102) — the game's controls and EDLD's automation as
 buttons, grouped by what they are for: a section of EDCARS, a strip along the
 foot of the Dashboard on the desktop and in the terminal, and a section or a
-page on EDAM. See [AUTOMATION.md](AUTOMATION.md#the-helm-panel).
+page on EDAM. See [AUTOMATION.md](Automation#the-helm-panel).
 
 **Routes and surveys** (20261102) — routes plotted with the ship's own drive
 and fuel, checked as they are followed; Road to Riches, Exomastery and trade
@@ -69,22 +69,22 @@ watched; callouts with chimes for firsts, exobiology and mining.
 
 **Automation** (20261102) — auto honk and the next stop after a supercharge,
 through the commander's own bindings, on their own or from the Helm panel.
-See [AUTOMATION.md](AUTOMATION.md).
+See [AUTOMATION.md](Automation).
 
 **Commander dossier** (20261102) — a self-contained web page and Markdown files
 per commander, kept current from the journals: the fleet with every ship's
 fitting, stored ships included, stored modules, engineering, the fleet carrier,
 ring hotspots by refinement rate, surface deposits and on-foot kit. Journals are
 read incrementally and what is learned is kept, so it outlives old journals.
-See [DOSSIER.md](DOSSIER.md).
+See [DOSSIER.md](Dossier).
 
 **Overlay visibility tweaks** (20261102) — five independent switches that keep
 the streamer overlay readable over any scene in any theme, custom themes
-included. See [STREAMER_STATS_OVERLAY.md](STREAMER_STATS_OVERLAY.md#visibility-tweaks).
+included. See [STREAMER_STATS_OVERLAY.md](Streamer-Stats-Overlay#visibility-tweaks).
 
 **Unknown Credits** (20261102) — money the game pays without a journal event,
 PowerPlay care packages among it, found by reconciling the balance and counted
-as income. See [CONFIGURATION.md](CONFIGURATION.md#unknown-credits).
+as income. See [CONFIGURATION.md](Configuration#unknown-credits).
 
 **Cargo manifest accuracy** (20260914) — the hold is now followed from
 `Cargo.json` rather than inferred from journal events, journals are selected by
@@ -158,5 +158,5 @@ origin. A future refactor will split these into distinct modules so the two
 concerns are cleanly separated. The tables are interlinked via shared
 systems/bodies, so the approach is a module split rather than a separate
 database. Deferred — no target release. Background in
-[EXPLORATION_EXOBIOLOGY_PLAN.md](EXPLORATION_EXOBIOLOGY_PLAN.md).
+[EXPLORATION_EXOBIOLOGY_PLAN.md](Exploration-Exobiology-Plan).
 

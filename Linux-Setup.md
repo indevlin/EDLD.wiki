@@ -5,7 +5,7 @@ Proton, paired with the supporting tools that make it worth playing.
 
 This guide covers the base installation — one game, one account, one set of
 tools. If you want to run multiple pilots simultaneously, see
-[DUAL_PILOT.md](DUAL_PILOT.md) once you have this working.
+[DUAL_PILOT.md](Dual-Pilot) once you have this working.
 
 ---
 
@@ -150,7 +150,7 @@ need more time.
 in real time: a dashboard of your commander, ship, session and career, alerts
 for hull, shields and fuel, and, if you want them, posts to a Discord webhook.
 
-Follow the [installation instructions](../../INSTALL.md) in the repo root, then
+Follow the [installation instructions](Installation) in the repo root, then
 configure EDLD for your pilot profile — see `example.config.toml` for a
 complete reference.
 

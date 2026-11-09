@@ -1,14 +1,15 @@
 ## EDLD Wiki
 
 **Getting Started**
-- [[Home]]
-- [[Installation]]
+- [[Home|Home]]
+- [[Installation|Installation]]
 
 **Guides**
-- [[Dual-Pilot|Dual Pilot]]
-- [[Linux-Setup|Linux Setup]]
-- [[Remote-Access|Remote Access]]
-- [[Session-Management|Session Management]]
+- [[Dual Pilot|Dual-Pilot]]
+- [[Linux Setup|Linux-Setup]]
+- [[Remote Access|Remote-Access]]
+- [[Session Management|Session-Management]]
+- [[Survey Sheet|Survey-Sheet]]
 
 **Reference**
 - [[Automation|Automation]]
@@ -16,18 +17,18 @@
 - [[Configuration|Configuration]]
 - [[Dossier|Dossier]]
 - [[Edcars|Edcars]]
-- [[Exploration-Exobiology-Plan|Exploration Exobiology Plan]]
+- [[Exploration Exobiology Plan|Exploration-Exobiology-Plan]]
 - [[Licensing|Licensing]]
-- [[Mission-Bootstrap|Mission Bootstrap]]
+- [[Mission Bootstrap|Mission-Bootstrap]]
 - [[Privacy|Privacy]]
 - [[Roadmap|Roadmap]]
 - [[Server|Server]]
 - [[Signing|Signing]]
 - [[Startup|Startup]]
-- [[Streamer-Stats-Overlay|Streamer Stats Overlay]]
-- [[Surface-Survey|Surface Survey]]
-- [[Terminal-Output|Terminal Output]]
+- [[Streamer Stats Overlay|Streamer-Stats-Overlay]]
+- [[Surface Survey|Surface-Survey]]
+- [[Terminal Output|Terminal-Output]]
 - [[Theming|Theming]]
 
 **Releases**
-- [[Release-Notes|Release Notes]]
+- [[Release Notes|Release-Notes]]

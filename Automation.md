@@ -148,16 +148,91 @@ search box is not where the script expects, change the steps before `type`.
 ## The Helm panel
 
 The Helm panel puts the automations and the game's own controls on buttons,
-grouped by what they are for:
+grouped by what they are for, and follows you: it shows the controls for
+where you are — the ship, a ship-launched fighter you are flying, an SRV
+(Scarab, Scorpion, Nomad or Rhino), or on foot — and changes as you launch,
+dock, embark or disembark. After a press, a line under the buttons says what
+it came to, for a few seconds.
+
+**Honk** and **Next stop** carry a small AUTO lamp in their top corner: green
+while Options has EDLD do them on its own (auto honk on arriving, the next
+stop after a supercharge), red while it does not.
+
+The groups are drawn in lines — in the ship Ship and Throttle; Targeting,
+Wing and Fighter orders; Systems and Views; Combat and Power. A line is cut
+wherever that makes the panel shorter, and its groups sit side by side, the
+button columns going to whichever group they save the most rows in. Buttons
+are as wide as the longest label needs. In EDCARS they grow taller to fill
+the section, up to twice their height, so the panel fills the screen rather
+than leaving it empty, and needs scrolling only when even the smallest
+buttons do not fit.
+
+Some groups are drawn their own way:
+
+* **Bars.** The throttle, Systems and Power are upright bars side by side, as
+  tall as the rest of their line and at least two rows: the throttle Reverse
+  then 0% to 100%, left to right; Systems the cockpit's four panels in the
+  order they sit; Power a bar for each pip and Reset.
+* **Pairs.** A control and its opposite are one cell, ◀ and ▶ either side of
+  its name: Target, Hostile and Subsystem cycle back on the left half and
+  forward on the right; so does Fire group. With only one of the two bound,
+  it is a button of its own ("Next target").
+* **Fighter orders** read in pairs, two or four to a row: Engage at will and
+  Defend, Attack target and Hold fire, Follow and Hold position, then
+  Request dock.
+
+In the ship:
 
 | Group | Buttons |
 |---|---|
-| Automation | **Honk** — what auto honk does, now, in supercruise or normal space; **Next stop** — plot the galaxy map to the next stop of the route EDLD plotted |
-| Flight | Supercruise, Jump, Next system (target the next system in the route), Boost, Flight assist |
-| Ship | Landing gear, Cargo scoop, Lights, Night vision |
-| Combat | Hardpoints, Heat sink, Chaff, Shield cell, Silent running |
-| Power | SYS, ENG, WEP (a pip each), Reset pips |
-| Panels | Galaxy map, System map, FSS, HUD mode |
+| Ship | **Honk** — what auto honk does, now, in supercruise or normal space; **Next stop** — plot the galaxy map to the next stop of the route EDLD plotted; Supercruise, Jump, Hyperspace, Next system (target the next system in the route), Boost, Flight assist, Rotation correction, Landing gear, Cargo scoop, Lights, Night vision, Hardpoints, Silent running, Colonisation module |
+| Throttle (bars) | Reverse, 0%, 25%, 50%, 75%, 100% |
+| Targeting | Target ahead, Highest threat, Target's target, ◀ Target ▶, ◀ Hostile ▶, ◀ Subsystem ▶ |
+| Wing | Wingman 1–3, Nav lock (wing nav lock) |
+| Fighter orders | Engage at will, Defend, Attack target, Hold fire, Follow, Hold position, Request dock, Orders panel |
+| Systems (bars) | Nav (the left panel), Comms, Deploy (the role panel underneath: the SRV and fighter bays, crew, disembarking), Ship (the right panel) |
+| Views | Galaxy map, System map, FSS, Orbit lines, HUD mode, Codex, Camera suite |
+| Combat | ◀ Fire group ▶, Heat sink, Chaff, Shield cell |
+| Power (bars) | SYS, ENG, WEP (a pip each), Reset |
+
+Flying a fighter, the panel keeps what a fighter can do — Boost, Flight
+assist, the throttle, its lights and night vision, targeting, the fire
+groups, the pips and the cockpit panels — and its orders, which go to the
+ship's crew from there. Supercruise, the jump, the landing gear, the scoop,
+heat sinks and the automations are left off.
+
+In an SRV, with the SRV's own bindings, in lines of Vehicle and Power,
+Targeting and Combat, then Systems and Views:
+
+| Group | Buttons |
+|---|---|
+| Vehicle | Drive assist, Handbrake, Headlights, Night vision, Cargo scoop, Turret view, Recall ship |
+| Targeting | Target ahead |
+| Combat | ◀ Fire group ▶ |
+| Power (bars) | SYS, ENG, WEP, Reset |
+| Systems (bars) | Nav, Comms, Deploy, SRV |
+| Views | Galaxy map, System map, HUD mode, Codex, Camera suite |
+
+On foot, in lines of Suit and Tools, Weapons and Grenades, then Views:
+
+| Group | Buttons |
+|---|---|
+| Suit | Flashlight, Night vision, Shields, Medkit, Energy cell, Recall ship |
+| Tools | Energylink, Profile analyser, Suit tool, Tool mode |
+| Weapons | Primary, Secondary, Sidearm, Switch weapon, Holster, Reload |
+| Grenades | Frag, EMP, Shield, Next grenade, Throw |
+| Views | Galaxy map, System map, Comms, Mission help, Ping, Camera suite |
+
+A control whose binding is empty in the game's Controls — no key, no button,
+nothing — is one you do not use, and is left off the panel. One bound only to
+a controller, or with a controller button held with it, is shown grayed: EDLD
+can press keys and mouse buttons, not a controller, and its tooltip says what
+it is bound to and what to add. **Check bindings** goes through every
+context: how many of its controls can be pressed, how many are left off, and
+what each grayed one needs. Controls the game holds rather than presses — the
+SRV's vertical thrusters, the item wheel, the access panel — and those that
+need a charge, such as the ECM, are not on the panel; neither is jettisoning
+all cargo, one tap from losing a hold.
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/edcars-helm.png" alt="EDCARS, Helm section" width="900"/>
@@ -166,7 +241,7 @@ grouped by what they are for:
 
 Where it is:
 
-- **EDCARS** gives it a section of its own, second on the rail (`Ctrl+2`),
+- **EDCARS** gives it a section of its own, third on the rail (`Ctrl+3`),
   with the buttons as large as the section allows.
 - **The Dashboard**, in the desktop window and the terminal, runs it along
   the foot of the window while automation is on: on a wide screen every group
@@ -179,10 +254,12 @@ Where it is:
   only those; it cannot type, hold or press anything else. With none, its
   Helm section says why. See [SERVER.md](Server) for the protocol.
 
-On EDLD's own panel every control is shown; one that cannot be pressed —
-automation off, or bound only to a controller — is grayed, and its tooltip
-says what it is bound to and what to change. The line under the buttons says
-what the last press came to, or what the automation is set to do on its own.
+On EDLD's own panel a control that cannot be pressed — automation off, or
+bound only to a controller — is grayed, and its tooltip says what it is bound
+to and what to change. A device is sent only the current context's controls
+that can be pressed, with the context's name for its Helm section to show,
+and a press from it for somewhere else — a ship's button tapped just as you
+disembark — is refused and says why.
 
 A button that cannot do its job now says why: Honk, for one, needs the ship
 in flight — not docked, landed, in the SRV, on foot or at the main menu — and

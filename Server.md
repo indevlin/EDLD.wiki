@@ -373,14 +373,20 @@ The client sends `{"t":"ping","id":n}` every 30 s (answered with
  "game":{"running":true,"lastEvent":"2026-09-24T18:52:15+00:00"},
  "monitorError":null,
  "endSession":{"available":false,"reason":"only available in Solo"},
- "controls":[{"id":"honk","label":"Honk","group":"automation"},
+ "controls":[{"id":"honk","label":"Honk","group":"ship","auto":true},
              {"id":"gear","label":"Landing gear","group":"ship"},
              {"id":"pips-sys","label":"SYS","group":"power"}],
  "helm":{"name":"Helm","section":"helm",
-         "groups":[{"id":"automation","label":"Automation"},{"id":"flight","label":"Flight"},
-                   {"id":"ship","label":"Ship"},{"id":"combat","label":"Combat"},
-                   {"id":"power","label":"Power"},{"id":"panels","label":"Panels"}],
-         "note":null}}
+         "groups":[{"id":"ship","label":"Ship"},{"id":"throttle","label":"Throttle"},
+                   {"id":"targeting","label":"Targeting"},{"id":"wing","label":"Wing"},
+                   …,
+                   {"id":"power","label":"Power"}],
+         "rows":[["ship","throttle"],["targeting","wing","orders"],["systems","views"],
+                 ["combat","power"]],
+         "columns":{"orders":2},
+         "bars":["power","systems","throttle"], "steps":{"orders":2},
+         "pairs":[{"prev":"tgt-prev","next":"tgt-next","label":"Target"}, …],
+         "note":null,"context":"ship","where":"Ship"}}
 ```
 
 `tools` (below, under Commands) are the Navigation window's forms.
@@ -396,6 +402,29 @@ or nothing bound — for the device to show in place of the buttons. Two
 controls are sequences rather than one key: `honk` holds the discovery
 scanner in its fire group, and `nextstop` plots the galaxy map to the next
 stop of the route EDLD plotted; their answer can take several seconds.
+
+The panel follows the commander: `context` is where they are — `ship`,
+`fighter` (flying a ship-launched fighter), `srv` or `foot` — and `controls`
+holds only that context's, changing as they launch, dock, embark or
+disembark. `where` names it for the device to show above the buttons: "Ship",
+"Fighter", the SRV by name ("SRV Nomad") or "On foot". The groups are named
+for the context too: in a fighter `ship` is "Fighter" and `orders` "Orders".
+A press of a control for another context is refused, with why.
+
+`rows` are the lines the groups are drawn in, in order; a line is cut into
+runs wherever that makes the panel shorter, a run's groups side by side, and
+a group with no controls leaves its line to the rest. A client should draw a
+group missing from `rows` on a line of its own after them. `bars` are the
+groups drawn as upright bars, as tall as their line and at least two rows;
+`steps` the groups whose columns come in steps (`orders`, two or four to a
+row, in its pairs); `pairs` the controls drawn as one cell, ◀ `prev` and
+`next` ▶ either side of `label`, where both are among `controls`.
+core/helm.py's `plan()` is the rule; EDAM's `helmPlan()` is the same.
+`columns` holds what `steps` does, for a client that reads only it. All five
+are absent from an EDLD before 20261116.
+
+A control that EDLD also runs on its own when Options says so — `honk`,
+`nextstop` — carries `auto`: whether it is on, for the button's AUTO lamp.
 
 `theme` is the theme EDLD is drawing with:
 

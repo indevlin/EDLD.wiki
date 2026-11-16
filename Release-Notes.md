@@ -1,8 +1,184 @@
 # EDLD CHANGELOG
 
-Last updated: 20261112
+Last updated: 20261116
 
 ---
+
+## Released in 20261116
+
+### Changed: the Helm panel laid out as a helm
+
+The Helm panel drew every button at a fixed width and a tall height with wide
+gaps, and set the groups out a fixed number to a row whatever their sizes, so
+a twelve-button group and a four-button group took the same space and the
+short one left a block of nothing beside it. With the panel's new groups that
+meant scrolling on a full desktop window and far more on a phone; nothing
+looked wrong in a narrow test because the empty space only shows at width.
+The groups themselves read as a list: five identical throttle buttons, next
+and previous targets scattered through Targeting with the wingmen among them,
+the cockpit's panels mixed in with the maps. On EDAM a label could break
+inside a word ("HARDPOINT S"), a button being allowed narrower than its
+longest word.
+
+The groups are drawn in lines — in the ship Ship and Throttle; Targeting,
+Wing and Fighter orders; Systems and Views; Combat and Power — each line cut
+wherever that makes the panel shorter, its groups side by side with the
+button columns going where they save the most rows. Buttons are as wide as
+the longest label needs, never narrower than its longest word, and in EDCARS
+and on EDAM they grow taller, up to twice their height, to fill the section,
+so the panel neither scrolls nor leaves the screen half empty. The desktop
+window, the terminal and EDAM use the same rule (`core.helm.plan`).
+
+Ship takes in Honk, Next stop, the flight controls, Hardpoints and Silent
+running. The throttle, the cockpit's four panels and the pips are upright
+bars, as tall as their line: the throttle Reverse then 0% to 100% left to
+right; Systems the panels Nav, Comms, Deploy (the role panel) and Ship, as
+they sit in the cockpit; Power SYS, ENG, WEP and Reset. A control and its
+opposite are one cell, ◀ and ▶ either side of its name, the left half going
+back and the right forward — Target, Hostile, Subsystem and Fire group — so
+Targeting is the three direct locks over the three cycles, and the wingmen
+and nav lock have a Wing group. Views holds the maps, FSS, orbit lines, HUD
+mode, Codex and the camera. Fighter orders go two or four to a row, always
+in their pairs: Engage at will and Defend, Attack target and Hold fire,
+Follow and Hold position, then Request dock.
+
+### Changed: an AUTO lamp in place of the line under the panel
+
+The line under the panel said where it was for, which the group names
+already say, and "On its own: auto honk". Honk and Next stop now carry a
+small AUTO lamp, green while Options has EDLD do them on its own and red
+while not. The line shows only what a press came to, for a few seconds after
+it.
+
+### Fixed: a Helm button left lit after it was pressed
+
+A throttle preset could stay lit after another had been pressed, looking
+like the throttle's setting when the throttle, moved by hand, said
+otherwise. A press brings the game to the front without the window being
+told the pointer has left, so a button could keep its hover look. Only the
+button just pressed is lit now, for a quarter second, and its hover look is
+cleared when the game has the focus. The game writes no throttle position to
+Status.json or the journal, so the panel cannot show the throttle's setting.
+
+### Fixed: a Helm press refused as "Status.json not readable"
+
+Every Helm press read Status.json to check the game first, and the game
+truncates and rewrites that file several times a second, so a press that
+landed mid-write was refused — most often Codex and the panels, which are
+pressed while nothing else is happening and so were the ones noticed. The
+check never needed the file: a press needs only the game to have the focus.
+Presses no longer read Status.json, and where EDLD does read it, a read that
+catches it empty or half-written tries again a moment later.
+
+### Changed: the Helm panel follows you
+
+The Helm panel showed the ship's controls wherever the commander was. On foot
+or in an SRV its buttons pressed the ship's bindings, which did nothing or
+something else, and the controls that do work there — an SRV's headlights,
+handbrake and turret, a suit's flashlight, night vision and tools — were not
+on it at all, so the panel looked complete while being useless off the ship.
+It now shows the controls for where you are: the ship, a ship-launched
+fighter you are flying, an SRV (Scarab, Scorpion, Nomad or Rhino, with the
+SRV's own bindings) or on foot, and changes as you launch, dock, embark or
+disembark, the groups named for it.
+
+The ship gains Hyperspace, Rotation correction, throttle presets (0% to 100%
+and Reverse), the Colonisation module, Targeting (target ahead, next and
+previous target, hostile and subsystem, highest threat, target's target),
+the wing (wingmen and wing nav lock), the fire groups, Fighter orders
+(request dock, defend, engage at will, attack target, hold fire, hold
+position, follow and the orders panel), the cockpit panels, codex, orbit
+lines and camera.
+Flying a fighter keeps what a fighter can do, and its orders go to the ship's
+crew. The SRV has Drive assist, Handbrake, Headlights, Night vision, Cargo
+scoop, Turret view, Recall ship, its target, fire groups, pips and panels. On
+foot there are the suit (Flashlight, Night vision, Shields, Medkit, Energy
+cell, Recall ship), the tools (Energylink, Profile analyser, Suit tool, Tool
+mode), the weapons (Primary, Secondary, Sidearm, Switch, Holster, Reload),
+the grenades and the maps.
+
+A control left empty in the game's Controls is one you do not use, and is
+left off; one bound only to a controller is grayed with what to add, as
+before. Check bindings goes through every context. EDAM is sent only the
+current context's controls, named for it, and a press from it meant for
+somewhere else — a ship's button tapped as you disembark — is refused and
+says why. In the terminal, a change of context waits for the old buttons to
+go before mounting the new, whose names they share. Check bindings and the
+tooltips named a controller's face buttons by the game's internal names and
+its triggers not at all; they read Y, B, X, A, RT and LT now.
+
+### Changed: the massacre stack by target faction
+
+The massacre table was a row for each source faction, with the kills its
+missions needed, so it never said whom the kills were against: a stack
+against two pirate factions read as one, with a warning line under it. The
+table is now MASSACRE TARGET FACTION. Each target faction has a row, with
+what its stack needs, the type of target and the system the kills must be
+made in under it, then a row for each source faction that gave missions
+against it. KILLS is kills made of kills needed: a source faction's own, and
+for the target faction its stack's, measured against the tallest source
+faction, since every kill of the target counts once for each. MISSIONS is
+missions done of missions held and REWARD what they pay; a row turns green
+when all its missions are ready. Two target factions are two stacks, with a
+Totals row under them. The terminal's summary line gives the kills too, and
+EDAM shows the same table with no change of its own.
+
+### Added: massacre kills counted again
+
+Kills were dropped from the stack on 6 November because a count of `Bounty`
+events fell behind the game's mission screen, and the missing kills were
+taken to leave no trace. Some of them are recorded, just not as bounties. A
+kill in a conflict zone pays a combat bond, `FactionKillBond`, not a bounty,
+yet a civil-war massacre counts it like any other kill of the faction it
+names, so those missions never moved at all. A clean ship of the target
+faction counts for the mission but pays no bounty, so killing it writes
+`CommitCrime` with `murder` and the victim's name; and a ship destroyed
+before your scan of it finishes pays no bounty either, which the journal
+shows only as the locked target dropping at no hull. Kills now come from all
+four: a `Bounty` or a `FactionKillBond` naming the victim's faction, a murder
+of a pilot a full scan found to be of the target faction, and a dropped lock
+at no hull with no `Bounty`, bond or murder for that pilot within three
+seconds, counted only when one target faction is held for the system, since
+its faction was never read. Each goes to the oldest unfinished mission of
+each source faction, in the order they were accepted, in the mission's
+target system, as the game credits it, and a mission is held one short of
+its count until it redirects, which sets it exactly; the next mission of
+that faction starts from there.
+
+A redirect also says how many kills the journal missed while its mission was
+current, and since every kill counts once for each source faction, those
+kills count for every other faction whose mission was current over the same
+span. Each redirect is kept as a span of missed kills, from when its mission
+became current, or reached its target system, to the redirect; each current
+mission is credited the fewest missed kills its own span must hold under
+every span kept, the missed count never falling over time, which is a set of
+difference constraints solved as a shortest path. A faction that took up its
+mission part way through a span gains nothing from it, since the missed kills
+may all lie before. A wing mission adds no span once a wing is joined during
+it, as a wingmate's kill counts for it alone.
+
+Replayed over the developer's own journals, 189 redirects and 4,765 credited
+kills, the kills seen alone came to 3,401, and with what the redirects
+recover 4,173, 87.6%; the Bhutatani stack went from 70% to 88%, and the
+civil-war missions were exact at every redirect. Over 60 redirects in
+another commander's journals it reached 963 of 990. It was ahead of the game
+once, by one kill on one mission of the 249, where a bounty seems to have
+been paid for a kill the game did not credit. Crediting in any order other
+than acceptance read high in both. What it cannot see at all is a stack of
+one source faction, which has no other redirects to learn from, and a ship
+destroyed before its scan read its faction: the journal shows the lock
+dropping and nothing else, and about a third of such kills are of other
+factions. Between redirects the count is therefore a floor. It is rebuilt
+from the journals at every login, from the oldest active massacre's
+acceptance, and each redirect is logged with the kills seen and those known
+from other redirects, so a lag can be measured from real play.
+
+### Changed: a brighter EDLD logo
+
+The scope in the logo, the window icon, the Windows and macOS icons and the
+Discord avatar was drawn so dark that at small sizes it read as a black
+disc. Its green lines and glow are brighter now; the near-black field behind
+them is unchanged.
 
 ## Released in 20261112
 

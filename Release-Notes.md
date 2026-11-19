@@ -1,10 +1,10 @@
 # EDLD CHANGELOG
 
-Last updated: 20261118
+Last updated: 20261119
 
 ---
 
-## Unreleased
+## Released in 20261119
 
 ### Added: the desktop windows' text face and size, row shading, and manual value alignment
 

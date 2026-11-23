@@ -17,6 +17,7 @@
 - [[Configuration|Configuration]]
 - [[Dossier|Dossier]]
 - [[Edcars|Edcars]]
+- [[Edcmdr|Edcmdr]]
 - [[Exploration Exobiology Plan|Exploration-Exobiology-Plan]]
 - [[Licensing|Licensing]]
 - [[Mission Bootstrap|Mission-Bootstrap]]

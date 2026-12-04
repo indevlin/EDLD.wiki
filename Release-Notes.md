@@ -1,6 +1,116 @@
 # EDLD CHANGELOG
 
-Last updated: 20261128
+Last updated: 20261204
+
+---
+
+## Released in 20261204
+
+### Added: updating in place
+
+A new release no longer means a trip to the releases page. When one is out,
+the binary offers it with its release notes: Update and restart downloads it,
+checks the signature on the release's checksum manifest against the release
+keys EDLD carries and the archive against the manifest, puts it in place of
+the running copy and starts it again; nothing is replaced unless both checks
+pass. Later asks again next time, Skip this version waits for a newer one,
+and the notice bar keeps an Install now link.
+
+On Linux the binary is replaced in place, on Windows the running EDLD.exe is
+moved aside, and on macOS the app is swapped whole. The previous copy is kept
+as .old until the start after next: Options → Updates → Put back the previous
+copy, or --rollback, restores it. --update installs the latest release from
+the command line, for servers and scripts. A copy that cannot replace itself
+(run from source, from a folder it cannot write, or on macOS straight from
+Downloads) says why and links to the release as before. Options → Updates
+turns the offer off.
+
+### Added: export to EDSY, Coriolis and Inara
+
+Export… on Fitting sends the ship as it is fitted, or the build planned for
+it, to EDSY or Coriolis, opened in the browser, or copies it as SLEF to paste
+into Inara. Engineering comes along: blueprint, grade, experimental and, for
+a fitted ship, the rolled values. EDSY links of that kind (#/I=…) can be
+imported as well.
+
+### Changed: Consumables moved to the Fleet window
+
+Medkits, energy cells, grenades and E-Breaches are never part of an
+engineering plan, so they left Materials for a Consumables tab in the Fleet
+window, after Armory: what is in the ship locker, what is in the backpack and
+the total, by kind, so it is plain what to restock at Pioneer Supplies. The
+locker follows the game's ShipLocker.json, and the backpack its Backpack.json,
+as they change.
+
+### Added: technology broker and synthesis plans
+
+The Engineering window gains a Crafting tab. Add… plans a technology broker
+unlock, Guardian or human, or any number of syntheses at a grade. Each counts
+off when the journal shows it done (matched by the materials it took), or by
+pressing it; Undo takes back the last. Their materials count in Required on
+the Materials tab, and the tab lists what is short, commodities against what
+is in the hold. A synthesis the journal records with other materials than the
+table's is learned and used from then on.
+
+### Added: planning without EDOMH or EDSY
+
+- On foot: Add recipe… puts rolls of any class upgrade or mod on a plan, new
+  or existing, overall or for one suit or weapon.
+- Fitting: Blueprint… sets the blueprint, grade and experimental a slot's
+  target takes. A ship with no target gets one from its fitting, so one
+  module can be planned without importing a build.
+
+### Added: what on-foot items sell for
+
+The Comp, Items, Cons and Data pages add a Value column: what a bartender
+last paid you for one, from your own sales in the journal. Published prices
+disagree with what bartenders pay by as much as twenty times, so EDLD shows
+only what it has seen.
+
+### Added: on-foot engineering plans
+
+The Engineering window gains an On foot tab, the counterpart of Fitting for
+suits and weapons. Import… takes an EDOMH on-foot wishlist or loadout link
+(short or long), or EDOMH's text export of a wishlist. A wishlist is one
+plan; a loadout is a plan for each suit or weapon in it, filed against the
+one you own of that model, or overall when you own several or none, and you
+choose which in the import dialog. Each plan lists the rolls still to do of
+each recipe, who does them (Pioneer Supplies for class upgrades), and what of
+their materials is short.
+
+Class upgrades and mods are counted off as the journal shows them: a suit
+or weapon that gains a class or a mod is one roll of that recipe, taken off
+the plan filed against it first, then off an overall plan. Work the journals
+cannot show, such as rolls done before the import, is marked by pressing the
+recipe; Undo takes the last one back. EDAM can import, mark and undo too.
+
+### Added: Unlocks, the engineers still to unlock
+
+A built-in plan, Remaining Unlocks, on its own tab in the Engineering
+window: every ship and on-foot engineer not yet unlocked, by the progress
+the game sends at login, with each requirement still open: the referral, the
+invitation and the hand-in, and how much of a material, good or commodity you
+hold against it.
+
+### Added: the Armory
+
+The Fleet window has an Armory tab after Modules: every suit and weapon you
+own with its class and mods, the loadouts each is in, and each loadout's
+suit and weapons, kept from the journals.
+
+### Changed: Materials says what you need and what you can spare
+
+Each kind of material is a table of Have, Required, Short and Surplus.
+Required counts the work left in every ship build planned, every on-foot
+plan, and the materials, goods and data that unlocking the remaining
+engineers takes, whether or not you have planned work with them. Surplus is
+what you hold beyond that, exactly, with no margin kept back: what to trade or
+sell is your call.
+
+### Changed: Fleet is Assets on the rail
+
+The section holds the fleet, the armory and engineering, so the rail calls
+it Assets. Its windows keep their names; Ctrl+7 still reaches it.
 
 ---
 

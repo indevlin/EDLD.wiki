@@ -1,10 +1,15 @@
 # EDLD CHANGELOG
 
-Last updated: 20261208
+Last updated: 20261209
 
 ---
 
-## Unreleased
+## Released in 20261209
+
+### Added: the Copperhead
+- The Copperhead (`mediumsmuggler01`) by name everywhere a ship is shown, and as an EDOMH hull in the Engineering window's builds. EDSY's database, which EDLD ships, already has its slots.
+- Its modules and the update's by name, class and rating: Manifest Scan Neutraliser (0E), Scanner Scrambler (0F), Emissions Sink Stabiliser (2F), the size 5 Mk II Cargo Rack (5D) and the FSD Destabiliser Mine Launcher (1I to 3I, fixed). EDOMH's names for the stabiliser and the mine launcher are mapped to the game's.
+- Built on EDCMDR-core 20261209, which names the Copperhead for ED Commanders.
 
 ### Changed: EDCMDR-core 20261208
 - Built on EDCMDR-core 20261208 (was 20261205): Squad Goals refusals are logged with their code and the server's reference, the protocol spec carries all 20 measures and the factions filter, and the leader's form says when a Discord webhook is saved for the squadron.
@@ -12,6 +17,11 @@ Last updated: 20261208
 ### Fixed: the squadron carrier reported as the fleet carrier
 - On starting, EDLD took the newest carrier statistics in the journals as the fleet carrier's, so a commander who had last looked at the squadron carrier saw it as their fleet carrier, in the Monitoring Active summary among other places. Each type is now read for itself, and a squadron carrier saved as the fleet carrier by an earlier version is moved back.
 - The summary lists both carriers, each named for what it is: Fleet Carrier and Squadron Carrier.
+
+### Changed: local builds and releases
+- `scripts/build_local.sh` names the binary in `dist/` for the release, `EDLD-<version>-linux` or `EDLD-<version>-windows.exe` (`EDLD-server-<version>-…` with `--server`), after the archive and checksum are made. docs/BUILDING.md says `dist/`, where the script has always put them.
+- `scripts/pre_release.sh` refreshes `data/eddb.sqlite` with `eddb2sqlite` (`$EDDB2SQLITE`, else `~/.local/bin/ed/eddb2sqlite`) and rebuilds the sheet files for the new version, steps grel used to run itself.
+- `.gitignore` covers more key material and editor files.
 
 ## Released in 20261208
 

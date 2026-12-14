@@ -1,6 +1,6 @@
 # EDLD Theming
 
-EDLD ships twelve built-in color themes and supports user-defined custom
+EDLD ships eighteen built-in color themes and supports user-defined custom
 themes.  A theme is just a palette — a small set of color values.  All
 structural rules (layout, spacing, borders) are fixed in the UI and are not
 part of a theme, so switching themes only changes colors.
@@ -30,10 +30,11 @@ Either set it in your config:
 Theme = "default-blue"
 ```
 
-…or pick it from **Options → Appearance** (Ctrl+O), which restarts EDLD to
-apply it. A paired EDAM device set to follow EDLD changes with it. The
-**Interface** a plain launch opens — EDCARS, the Dashboard, the terminal
-dashboard or the terminal text — is on the page above it, Options → Interface.
+…or pick it from **Options → Interface** (Ctrl+O). The window, or the
+terminal, redraws in it as soon as it is chosen; Apply keeps it and Cancel
+puts the last one back. A paired EDAM device set to follow EDLD changes with
+it on Apply. The console, the alerts and the **Interface** a plain launch
+opens are on the same page.
 
 In the desktop windows the same page also sets the text and the rows, used as
 soon as Options closes:
@@ -63,13 +64,13 @@ drawn to fit it. The terminal window is drawn in the terminal's own font,
 and the overlay has type settings of its own (Options → Overlay).
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-appearance.png" alt="Options → Appearance, desktop window" width="640"/>
-<br><em>Options → Appearance, desktop window</em>
+<img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/gui-appearance.png" alt="Options → Interface, desktop window" width="640"/>
+<br><em>Options → Interface, desktop window</em>
 </div>
 
 <details>
 <summary>The same in the terminal window</summary>
-<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-appearance.png" alt="Options → Appearance, terminal window" width="760"/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/indevlin/EDLD/main/images/options/tui-appearance.png" alt="Options → Interface, terminal window" width="760"/></p>
 </details>
 
 ---
@@ -90,8 +91,14 @@ and the overlay has type settings of its own (Options → Overlay).
 | `order` | Red `#e03a2f` on black glass, white readouts — made for the [ORDER](Edcars#consoles) console |
 | `rebel` | Orange `#e8762c`, cream text on green-tinted screens in a navy room — made for [REBEL](Edcars#consoles) |
 | `rogue` | Amber CRT phosphor `#ffb347` on slate — made for [ROGUE](Edcars#consoles) |
+| `drifter` | Brass `#c98a2c` and cream on a brown hull — made for [DRIFTER](Edcars#consoles) |
+| `vector` | Blue `#1fb7ff` lines on pure black — made for [VECTOR](Edcars#consoles) |
+| `circuit` | White-cyan `#6ef3ff` edge light on black glass, orange for danger — made for [CIRCUIT](Edcars#consoles) |
+| `pulse` | Red `#ff2a1f` light lines on black — made for [PULSE](Edcars#consoles) |
+| `hunter` | Red `#ff2d1a` field, pale readouts — made for [HUNTER](Edcars#consoles) |
+| `visor` | Everything seen through red lenses, `#d82222` — made for [VISOR](Edcars#consoles) |
 
-The last three are made for EDCARS's consoles of the same names, and work
+The last nine are made for EDCARS's consoles of the same names, and work
 anywhere: the Dashboard window and the terminal window wear them too.
 
 <div align="center">
@@ -142,7 +149,7 @@ variables.  To create one:
 
    Any variable you omit falls back to a sensible default.
 
-3. Select it by stem name under **Options → Appearance** (it appears as
+3. Select it by stem name under **Options → Interface** (it appears as
    `Custom: my-theme`), or in config:
 
    ```toml

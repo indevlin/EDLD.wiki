@@ -7,7 +7,7 @@
 > its exploration row. The default layout tables below describe the
 > arrangement at the time and have been superseded by
 > [CONFIGURATION.md](Configuration#window-layout). The `core/explo_*` module
-> split described in [ROADMAP.md](Roadmap) is still outstanding.
+> split described in [ROADMAP.md](https://github.com/indevlin/EDLD/blob/main/docs/ROADMAP.md) is still outstanding.
 
 **Scope:** Two new dashboard windows (Exploration, Exobiology), a shared body
 data layer fed from the commander's full journal history, and a layout system

@@ -1,8 +1,75 @@
 # EDLD CHANGELOG
 
-Last updated: 20261210
+Last updated: 20261213
 
 ---
+
+## Released in 20261213
+
+### Fixed: the window kept trying to resize itself
+- Two sections asked for more room than a tiled window has: Helm at least 850 px tall, Engineering 1218 px wide, so the window's minimum was 1422×1032. In a smaller tile (1288×725) Qt asked to grow again on every layout pass, which in flight is every second or two. Each section now scrolls when it does not fit, and none sets the window's minimum; the radio bar's status text gives way too. The minimum is now 736×650, set by the header and the rail.
+- Lists taller than their frame (MODULES, at that size) were redrawn on every status update at full height and then squeezed to 10–11 px rows, instead of scrolling. A list's rows now keep their height and the list scrolls.
+- The header's figures (FUEL 100%, HULL, cargo) and the clock changed width with their digits and moved every field after them. Each now keeps the width of its widest digits.
+
+### Fixed: credits showed an older balance than the game's
+- At start the balance came from Status.json, and replaying the journal then set it back to its last LoadGame's figure; Status.json's next change would have corrected it, but a balance that does not change wrote nothing. Wallet and the overlay showed 109,297,244 cr against the game's 112,656,883 (14 Dec: 14.8M earned, 10M donated and 1.5M in crew wages since the 21:59 load).
+- Every report of the balance now carries the time it was true, and an older one is ignored: Status.json and the journal by their timestamps, Frontier's profile only when nothing else has reported (`core/balance.py`).
+
+### Changed: Options › Interface holds the look; Appearance is gone
+- Interface now reads: the interface a plain launch opens; EDCARS CONSOLE, EDCARS THEME and ALERTS BEHAVIOR, each a heading with its picker on the same row; then the text and rows settings that were on Appearance. The Appearance page is removed, in the terminal's Options too.
+- Console and theme pickers name each console's vibe, "ORDER (vibe: Galactic Empire)", and list EDCARS first, then the rest by source and name. The consoles' themes follow Elite Dangerous and the EDLD defaults in the same order. The console descriptions are gone.
+- The Manual alignment note is five short lines, shown only while Manual alignment is chosen.
+- The Interface note is one line.
+
+### Fixed: squeezed fields on component pages in Options
+- A component's page taller than the window squeezed its fields below their height (Survey's Sharing fields drew at 19 px of 26). Those pages now scroll like EDLD's own. Survey's deposit buttons take two rows instead of running past the window's edge.
+
+### Changed: theme and console change without a restart
+- Choosing a console in Options › Interface redresses the window at once, in place: the band, rail and frames, their margins and faces, the Helm's buttons, the dialogs it opens and Options itself. Nothing is rebuilt, so every window keeps its page, tab and scroll.
+- Choosing a theme redraws every window's rows in it too, not only the chrome, and no longer restarts EDLD on Apply. The terminal's theme does the same.
+- Apply keeps the choice; Cancel, or Escape, puts back what the window wore when Options opened.
+
+### Fixed: the terminal closed on opening Options
+- Moving from one page of Options to the next closed the terminal window: the Overlay page offered a panel's own Shows choice (the alerts panel's 1 line or 3 lines) as Session, Career or Both, and a saved value the list did not hold stopped the window. The panel's own choices are offered, and every list in the terminal opens on its first choice, or blank, when a saved value is no longer one of them.
+
+### Fixed: "render glyph failed err=84" with a color emoji font in SVG
+- Qt cannot draw a font's SVG glyphs, and the emoji fallback alone did not keep it from them: a symbol any other font lacked still reached them. Before the window or the overlay starts, every installed font file with SVG glyphs is hidden from Qt, through a fontconfig file of EDLD's own (in the data folder's `cache/`) that loads the system's configuration and rejects those files. The system's configuration is untouched.
+
+### Fixed: on-foot missions
+- An assassination said "Clear the settlement" and counted every kill: it now names its target and where ("Kill Warner Gould at Mia Khalifa's Twin Peaks, …") and counts 0 / 1 until the target's bounty or murder names them, or the game marks it done.
+- An item mission said what to get whatever it asked: a delivery now says what to take to whom, a contact pick-up whom to get it from, and a hack, sabotage or power mission what to do there.
+- At an anarchy settlement the game logs only kills with a bounty on them. A kill mission against the faction that holds one shows its count with a + (3+ / 10, at least that many) and says so on its line, once you are at one of its settlements.
+
+### Fixed: kills and bounties by faction
+- A conflict zone kill was counted against no faction in the combat summary and the Discord kill line: the bond's victim faction is now read. A bounty is valued at its total, every paying faction included, not the first faction's share, and a bounty with no list of rewards (a skimmer's) no longer stops the kill being counted.
+
+### Fixed: Combat out of the ship is not always a conflict zone
+- Surface's Combat mode headed every fight CONFLICT ZONE. Outside a known conflict zone it is now COMBAT, with the settlement you are at, "Not a conflict zone", and the kills, bounties and murders since you left the ship; the war shows only at a settlement whose faction is at war.
+
+### Added: the ship's pin
+- Step out of the ship, or launch an SRV from it, and the ship is pinned where it touched down, beside the SRV's pin: in Surface, on its map, and on the overlay's compass and map. Dismissed, its pin goes; called back, it is pinned where it lands. **Clear ship pin** clears it by hand.
+
+### Fixed: first footfall offered where the game pays none
+- Checked against every footfall in the journals: the game paid no first footfall in a populated system (48 of 48 landings, whatever the scan said), nor on a body mapped before it was ever discovered. Neither is called out, listed as untrodden, marked in Exploration or Exobiology, or counted among your firsts any more.
+
+### Fixed: rolls counted at engineer rank 5
+- The Engineering window counted every grade as rolled at rank 5 (G1 one roll, G5 five). A roll moves a grade 1 / (grade + 5 − rank) of the way, so below rank 5 a build took more rolls and materials than shown, and the shopping list's trades fell short. Rolls are now counted at your best rank among the engineers who work that module to the grade, or at the grade's own rank where none is unlocked; checked against the journals' crafts. `data/engineer_mtypes.py` carries which engineers work which module types.
+
+### Fixed: the fleet from Frontier when its ship ids start at 0
+- Frontier sends a commander's ships as a list rather than an object when their ids run 0, 1, 2…, and the fleet, the squadron and Inara's fleet reconcile all stopped on it ("'list' object has no attribute 'items'"). Both shapes are read.
+
+### Fixed: the overlay's deposits
+- The overlay's compass could fail to read the deposits ("bad parameter or other API misuse") while the window read them at the same moment: the surface database now serves one reader at a time.
+
+### Fixed: Copy waited five seconds on xclip
+- xclip and wl-copy leave a process behind to hold the selection, and copying waited for it, then reported a timeout though the copy had worked. It no longer waits.
+
+### Added: six consoles
+- DRIFTER, a transport's bridge of olive plate, brass trim and hazard stripes; VECTOR, CIRCUIT and PULSE, black panels outlined in lines of light (blue with square corners and a grid; white-cyan, rounded, with a halo and circuit traces; red with corners cut and chevrons); HUNTER, a machine's red view with scan lines, bracketed readouts and columns of figures; and VISOR, the view through a sealed helmet's red lenses, with a heading tape and segmented gauges. Each has a theme of its own name, usable with any console. In the desktop window, the terminal (the themes) and on EDAM.
+- Their faces ship in `fonts/` with their licenses: Saira Stencil One, Orbitron and Share Tech Mono, under the SIL Open Font License 1.1.
+
+### Changed: TODO.md
+- `docs/ROADMAP.md` is gone; `TODO.md` holds planned features, open bugs, questions and what has been fixed.
 
 ## Released in 20261210
 

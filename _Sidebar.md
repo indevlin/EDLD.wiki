@@ -22,7 +22,6 @@
 - [[Licensing|Licensing]]
 - [[Mission Bootstrap|Mission-Bootstrap]]
 - [[Privacy|Privacy]]
-- [[Roadmap|Roadmap]]
 - [[Server|Server]]
 - [[Signing|Signing]]
 - [[Startup|Startup]]

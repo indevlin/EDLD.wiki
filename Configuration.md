@@ -386,7 +386,11 @@ Discord.UserID = 123456789012345678
 UI.Theme = "default-green"
 ```
 
-**File → Profiles…** (terminal: **Profiles** in the `Ctrl+P` palette) lists them, with the one running marked, and makes new ones: empty, a copy of the one picked (change just its journal folder or API keys afterwards), or a copy of the global settings. It deletes any but the one running, and switches: EDLD remembers the choice in `[Profiles] Last` and restarts in it. A switch always restarts, because the journal folder, the paired devices' server and every component's settings are read once, at start. Options, while a profile runs, saves into that profile.
+**File → Profiles…** (terminal: **Profiles** in the `Ctrl+P` palette) lists them, with the one running marked, and makes new ones: empty, a copy of the one picked (change just its journal folder or API keys afterwards), or a copy of the global settings. It renames the one picked, deletes any but the one running, and switches: EDLD remembers the choice in `[Profiles] Last` and restarts in it. A switch always restarts, because the journal folder, the paired devices' server and every component's settings are read once, at start. Options, while a profile runs, saves into that profile.
+
+A profile's name is 1–32 letters, digits, spaces, `-` or `_`. Spaces and case do not tell two names apart: `Merrick Calbruin`, `MerrickCalbruin` and `merrick calbruin` are the same profile, so only one of them can exist, and `-p` and the commander's name find it whichever is written. A name with spaces is written to `config.toml` quoted, as `["Merrick Calbruin"]`.
+
+Each profile keeps its paired devices in `<data dir>/server/<name without spaces>/` ([SERVER.md](Server#profiles-and-several-devices)). Renaming a profile renames its table in place and moves that directory; deleting one removes both. Renaming the profile that is running restarts EDLD: the rename is held in `[Profiles] RenameFrom` and `RenameTo` and made as EDLD starts again. Commander data is kept per commander, not per profile, and is never moved or removed.
 
 EDLD starts in the profile given with `-p MyProfile`; else the last one switched to (`[Profiles] Last`, `"Default"` for the global settings alone); else the profile named after your commander; else the global settings.
 
@@ -981,7 +985,7 @@ Serves this EDLD's dashboards to paired EDAM devices over TLS. Off unless
 | Key | Default | Description |
 |-----|---------|-------------|
 | `Enabled` | `false` | Serve on every start, as if `-s` were passed |
-| `Port` | `28510` | TCP port. Each profile that serves at the same time needs its own |
+| `Port` | `28510` | TCP port. Each profile that serves at the same time needs its own. Each profile has its own identity and paired devices whatever its settings; EDAM pairs once with each and follows whichever is running ([SERVER.md](Server#profiles-and-several-devices)) |
 | `BindAddress` | `""` | Blank listens on every interface, IPv6 and IPv4 |
 | `ExternalHost` | `""` | Name or address a device uses away from home, e.g. `yourname.duckdns.org`; put into the pairing code |
 | `AllowEndSession` | `false` | Let a paired device end the game session (Solo only) |

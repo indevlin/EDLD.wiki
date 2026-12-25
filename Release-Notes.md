@@ -1,6 +1,57 @@
 # EDLD CHANGELOG
 
-Last updated: 20261224
+Last updated: 20261225
+
+---
+
+## Released in 20261225
+
+### Fixed: the header names the vehicle, the Nomad included
+- The header strip and the Command panel's title read what the commander is in from one place (core/vessel.py): "Nomad", "Scarab", "Scorpion", "Rhino" rather than "SRV" or "SRV Rhino", the suit with its loadout, the fighter by type ("Taipan"). A vehicle EDLD does not know yet keeps the game's own name.
+- The Nomad launches with LaunchVessel, which EDLD did not read: it stayed in the ship, then read "SRV" after walking back to the Nomad. Launch and dock events now name each vehicle and its ID, so Embark, which carries only the ID, names it too. The Surface panel, ship roles, conflict zones, push notifications and the hull bootstrap take the Nomad's events as the SRVs'.
+- The Cargo window's second hold is headed by the vehicle's name.
+
+### Changed: carrier routes are the carrier's own
+- The Navigation window's Carrier tab is now **Fleet Carrier**, beside a **Squadron Carrier** tab shown once the game has shown EDLD the squadron carrier's management screen. A carrier plot no longer becomes the Route tab's route: each carrier keeps its own in `navigation.carriers.json`, shown on its tab with the carrier's place on it and its next jump, with Copy Next and Clear Route, until cleared, replaced, or the carrier arrives at its end. A carrier route stored on the Route tab by an earlier version is dropped from it.
+- The squadron carrier's plot uses its own capacity.
+
+### Added: plot to a carrier
+- The Route tab has a button for each place a carrier is or is going: Plot to Carrier, …'s jump while a jump is scheduled, …'s route end, and the same for the squadron carrier. Each tries Spansh's exact route, the exact route with neutron and white-dwarf boosts, and the neutron router at once, and keeps the one with the fewest jumps. The Route tab says it is calculating meanwhile, then which won and what the others came to. On EDAM, the Route panel's buttons.
+
+### Added: likely undiscovered systems on a route
+- Route systems Spansh holds no body scans for are marked ✧ undiscovered on the Route tab and EDAM: no one has uploaded a discovery. A system discovered but never uploaded is marked too. Looked up once per system, in the background; `[Navigation] MarkUndiscovered` (Options → Routes) turns it off.
+
+### Added: furthest from and closest to Sol
+- Career's Summary and Explore show **Furthest from Sol** and **Closest to Sol**, from every journal. Between systems it is the star's distance from Sol; inside Sol, the distance from the Sun itself, so a close pass reads in light seconds, kilometres or metres. Closest counts only a point survived and followed by a dock or touchdown in the same system and session, with no ship lost within five minutes, as on the EDCMDR board. With EDCMDR-core 20261225 or later both are sent with the statistics, for the EDCMDR leaderboards.
+
+### Changed: Session is Statistics, with Career back
+- The Session window is now **Statistics**: a Session tab, and a Career tab whose pages are the lifetime figures from every journal: Summary, Ship combat, Ground & SRV, Mining, Explore & Exobio, Trade & Credits, Missions & On foot and PowerPlay. On EDAM, the same.
+
+### Added: Career in detail
+- **Summary**: net worth, time played, Frontier's earnings by activity, ranks, travel and records (highest transaction, best mined sale, most bounty kills in one system, highest exploration payout, first footfalls and species, codex entries).
+- **Ship combat**: bounty kills and bounties by system, by ship type with the average bounty, and by victim faction; combat bonds by system and awarding faction; ships and fighters lost, interdictions, ship crimes; Frontier's own figures beside them.
+- **Ground & SRV**: bounty kills on foot by type, suit grade and system; deaths on foot by what killed you and where; on-foot crimes; SRV launches, kills from an SRV and SRVs lost. The journal gives an on-foot NPC's suit grade, so that is what is shown; it gives no combat rank. A ship destroyed is not given a pilot rank either: only a scanned pilot has one, so ranks are not reported.
+- **Mining**: refined, sold and sold for by material, top 10 systems by volume, ship or Rhino, motherlodes found, limpets launched, and what became of every ton refined: sold, handed to missions, carrier fuel, ejected, lost with the vessel, no longer aboard, aboard now, in a carrier now. Refined tons are followed through the Rhino, the ship's hold (as cargo follows a ship swap) and carriers, so a sale counts as mined only up to the refined tons held: mined tons sold never exceed tons refined, and goods bought elsewhere are trade.
+- **Explore & Exobio**: jumps and distance by ship, stars jumped to by class, bodies scanned by class with first discoveries, codex entries; exobiology by species sold, genus analysed and system.
+- **Trade & Credits**: trade profit by commodity and by market, the market named from the station docked at; then the earnings and spending ledger.
+- **Missions & On foot**: missions by type completed, failed and abandoned; mission factions; search and rescue; settlements approached, items collected on foot, suits equipped; engineering rolls and syntheses.
+
+### Fixed: PowerPlay merits by activity
+- Merits were credited to the commonest activity among the last twelve events, where scanning a ship counted as combat and mining was never seen: merits earned by mining read as combat. Each grant now goes to the event written just before it. Merits after a sale go to mining for the share of the sale you refined yourself, and to trade for the rest; merits after refining are mining.
+- PowerPlay covers the whole career: every power pledged to, the current one first and the rest by merits, each with its merits, highest rank, dates, merits by activity and top systems.
+
+### Added: EDCARS DISPLAY, List or Panels
+- **Options → Interface → EDCARS DISPLAY**, under the console, sets how each window's contents are drawn inside its frame, with any console and theme: **List**, the rows one under another as before, or **Panels**: a line of headline figures as tiles, each heading's rows in a panel of its own, and bars beside table rows showing each row's share. The windows redraw as soon as it is chosen, without a restart; Cancel puts the last one back.
+- Two panels sit side by side only where the window declares them a pair because they belong together; any other panel takes the full width, never placed beside another to fill the space. A pair too narrow for two panels is drawn one above the other.
+- The Career pages and the ship Combat role declare their tiles, pairs and bars, as the mockups drew them. Every other window gets a panel per heading.
+- In the terminal, the same: boxes, tiles, and bars of block characters. Sent to EDAM in the header's `display`, with tiles, pairs and bars in the rows (docs/SERVER.md).
+
+### Added: a Combat role for ships
+- Ships have a **Combat** role beside Mining, Exploration and Trade, guessed for an armed ship with no mining tools or surface scanner. Its window has **Session** (kills and rate, kills in the last 15 minutes, bounties earned and redeemed, combat bonds, average time between kills, largest bounty, ships and fighters lost, interdictions, kills by ship type, victim faction and system, crimes) and **Recent kills**. On EDAM, the same.
+- Combat on foot and in an SRV keep their own figures: the Surface panel's Combat mode adds this session's kills on foot by type and suit grade, or in the SRV by target.
+
+### Added: commander profiles
+- **File → Profiles…** (terminal: **Profiles** in the `Ctrl+P` palette) lists the profiles in config.toml with the one running marked, makes new ones (empty, a copy of the one picked, or a copy of the global settings), deletes any but the one running, and switches: EDLD remembers the choice in `[Profiles] Last` and restarts in it. EDLD starts in `-p`, else the last profile switched to, else the commander's own, else the global settings.
 
 ---
 

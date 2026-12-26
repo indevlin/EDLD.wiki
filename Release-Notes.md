@@ -6,8 +6,23 @@ Last updated: 20261225
 
 ## Released in 20261225
 
+### Added: new codex entries marked on the body
+- In the Exploration window (and the Surface panel's biology, and EDAM), a ✦ after a body's markers says it has something new to your codex: a genus the game has revealed by mapping that your codex lacks for the region, or a species first logged in your codex on that body. A predicted genus never marks a body.
+- A species first logged on a body is tagged "✦ new in codex" on its line, and stays so after sampling: the game adds it to the codex at the first sample, which used to clear the tag at once.
+- The codex now keeps the system and body each entry was first logged on (bodies database schema 3). Entries logged before this release have no place, so a species sampled before it is not marked.
+
+### Fixed: cargo capacity after swapping to a ship without cargo racks
+- Swapping from a ship with a hold (a Panther Clipper, 1024 t) to one without (a Caspian Explorer, 0 t) left the strip and the Ship window showing the first ship's capacity, live and after a restart: a Loadout's "CargoCapacity": 0 was taken for no figure at all. A ship with no cargo racks is now 0 t, and the strip shows no cargo for it.
+
+### Added: Force Update in Options → Updates
+- **Force Update…** sits in Options → Updates, between Check now and Put back the previous copy, in the desktop window and the terminal, and opens the same dialog as Help → Force Update…: the latest release installed in place whatever its version, so a release made again the same day can be picked up.
+
+### Changed: the header strip on two rows
+- The strip of facts under the band is on two rows: Vessel, Location and Mode over Fuel, Hull and Cargo, so the vessel and the location have the width to be read whole on a tablet or a narrow window. On foot the second row stays, empty, so the sections do not move.
+- **EDCARS HEADER** in Options → Interface (and the terminal's settings), `[UI] Header`, puts it back on one row: "two" or "one". It changes as it is chosen.
+
 ### Added: rings in the Exploration window
-- Each planet's rings are listed under it, with their class — Metallic, Metal-Rich, Icy or Rocky — from the planet's own scan, so a ring's class is known from the FSS before flying to it. A ring already mapped shows its class where it showed "?", and a ring not yet mapped is listed too.
+- Each planet's rings are listed indented under it, as its biology is, by letter ("A Ring"), with their class — Metallic, Metal-Rich, Icy or Rocky — from the planet's own scan, so a ring's class is known from the FSS before flying to it. A ring already mapped shows its class where it showed "?", and a ring not yet mapped is listed too.
 - A mapped ring's hotspots, from Ring Hotspots, are on one line beneath it, most first: "Tritium ×2 · Bromellite ×1".
 - The summary line counts the system's rings and how many are icy, and so does the overlay's `system_exploration` panel.
 - Gas giants with water- or ammonia-based life, helium gas giants and water giants have their own abbreviations — GGw, GGa, GGHe, GGHeR, WG — instead of the first five letters of their name ("Gas g").
